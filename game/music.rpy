@@ -6,7 +6,7 @@ define audio.main_menu = "sounds/menu.mp3"
 define audio.game_menu = "music/game_menu.mp3"
 
 # Músicas de ambiente
-define audio.campus_ambient = "music/campus_ambient.ogg"
+define audio.campus_ambient = "music/jardins.mp3"
 define audio.library_ambient = "music/library_ambient.ogg"
 define audio.cinema_ambient = "music/cinema_ambient.ogg"
 define audio.sports_ambient = "music/sports_ambient.ogg"

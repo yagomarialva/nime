@@ -4,17 +4,17 @@ label capitulo2_crise_conta:
     
     narrator "Era o fim da semana. E o apocalipse tinha acabado de ser entregue pelo correio."
     
-    show nicole angry at center
+    show nicole angry at pos_4_2
     
     narrator "Nicole segurava um boleto impresso como se fosse uma sentença de morte. A mão dela tremia."
     
     nicole "R$ 450,00 de energia elétrica?! Isso é humanamente impossível! O que vocês estão fazendo, enriquecendo urânio nos quartos?!"
     
-    show katia neutral at left
+    show katia neutral at pos_4_1
     
     katia "O meu ventilador só liga à noite. Pergunta pro ciborgue gamer no segundo andar."
     
-    show larissa sad at right
+    show larissa sad at pos_4_3
     
     larissa "Eu... eu uso o chuveiro bastante por causa do suor do treino. Mas não achei que seria tanto assim."
     
@@ -43,7 +43,7 @@ label capitulo2_crise_conta:
                 $ add_affinity_points("nicole", -10)
                 
         "Não pagar. Jogar a responsabilidade para quem gastou.":
-            mc "A conta é alta porque a Samantha não desliga o PC e a Larissa toma quatro banhos por dia. As duas que se virem pra pagar o excesso."
+            mc "Olha, eu não tenho como cobrir isso. Quem gastou mais com chuveiro e computador precisa ajudar a fechar a conta."
             narrator "Katia deu um assovio baixo."
             katia "Brutal. E justo."
             larissa "Mas eu não tenho dinheiro! Minha bolsa atlética mal paga a comida!"
@@ -60,12 +60,12 @@ label capitulo2_crise_conta:
     
     narrator "Eu fui até a porta e a abri."
     
-    show huey sad at center
+    show huey sad at pos_4_4
     
     narrator "Havia uma garota muito baixa na varanda. Ela usava um avental absurdamente manchado de todas as cores de tinta imagináveis."
     narrator "Ela cheirava a terebintina e lavanda."
     
-    "???" "O-oi... Meu nome é Aline, mas podem me chamar de Huey... Eu sou a quinta vaga remanescente..."
+    "???" "O-oi... Meu nome é Aline, mas podem me chamar de Huey... Eu sou a sexta moradora, uma das vagas remanescentes..."
     
     narrator "Ela olhou para o pandemônio que era a sala de estar, apertou um pincel contra o peito e deu um passo para trás, apavorada."
     
@@ -75,7 +75,7 @@ label capitulo2_crise_conta:
     
     scene black with fade
     
-    narrator "O Capítulo 2 chegou ao fim. Com as contas batendo na porta e cinco gênios desajustados sob o mesmo teto."
+    narrator "O Capítulo 2 chegou ao fim. Com as contas batendo na porta e seis estranhos tentando dividir o mesmo teto."
     
     if "capitulo3" not in persistent.unlocked_chapters:
         $ persistent.unlocked_chapters.append("capitulo3")

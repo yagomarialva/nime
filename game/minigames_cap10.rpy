@@ -241,7 +241,7 @@ screen minigame_sequence():
             textbutton "DIREITA" action Function(click_sequence, "right")
 
 # 4. Katia - Clicker de Documentos
-screen minigame_clicker():
+screen minigame_clicker_cap10():
     modal True
     zorder 200
     add Solid("#000000cc")

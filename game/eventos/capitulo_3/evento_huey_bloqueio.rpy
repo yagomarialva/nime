@@ -5,7 +5,7 @@ label evento_huey_bloqueio:
     
     show huey neutral at center
     
-    mc "Problemas para domar o 'desespero de 1970' da parede?"
+    mc "Ainda tentando convencer a parede a colaborar?"
     
     huey "O problema não é a parede. São as tintas."
     
@@ -20,7 +20,7 @@ label evento_huey_bloqueio:
     menu:
         "Isso é só desculpa para não pintar. Faz com o que tem. (Poupar energia)":
             mc "Huey, o professor Wendell não liga pra alma. Ele liga pra tinta na parede. Só desenha umas flores e vamos acabar com isso."
-            narrator "Huey piscou, como se eu tivesse acabado de sugerir um sacrifício humano."
+            narrator "Huey piscou, como se eu tivesse acabado de rasgar um desenho dela."
             huey "Flores...? Sem... propósito?"
             narrator "Ela abraçou os joelhos. A conexão tinha sido cortada."
             $ add_affinity_points("huey", -10)

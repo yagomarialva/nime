@@ -8,6 +8,9 @@ label capitulo13:
     
     narrator "A tempestade emocional do nosso último encontro ainda pairava no ar. Eu sabia que as consequências das minhas palavras daquele dia iriam ditar o resto do semestre."
     
+    if not hasattr(store, 'escolha_fogos'):
+        $ escolha_fogos = "grupo"
+
     if escolha_fogos == "larissa":
         jump capitulo13_larissa
     elif escolha_fogos == "camille":
@@ -20,5 +23,5 @@ label capitulo13:
         jump capitulo13_nicole
     elif escolha_fogos == "huey":
         jump capitulo13_huey
-    elif escolha_fogos == "harem" or escolha_fogos == "grupo":
+    else:
         jump capitulo13_harem

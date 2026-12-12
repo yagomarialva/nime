@@ -44,4 +44,4 @@ label capitulo12_katia:
             katia "Você é um vendido igual a eles. Sai da minha frente. Nunca mais se intrometa nos meus assuntos."
             
     scene black with fade
-    call end_of_chapter_validation("capitulo13")
+    call end_of_chapter_validation("capitulo13") from _call_end_of_chapter_validation_26

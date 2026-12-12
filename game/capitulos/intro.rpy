@@ -1,127 +1,57 @@
-define sombra = Character("Narrator", color="#A9A9A9")  # Mysterious and shadowed character
-
 label prologo:
+    jump intro
 
-    scene bg city with fade  # Replace with your real image
+label intro:
+    if persistent.unlocked_chapters is None:
+        $ persistent.unlocked_chapters = []
+    if "intro" not in persistent.unlocked_chapters:
+        $ persistent.unlocked_chapters.append("intro")
+    $ played_chapters.add("intro")
 
-    sombra "This game is recommended for ages 18 and up."
-    sombra "Do you confirm that you are 18 years old or older?"
+    scene black with fade
+
+    narrator "Aviso: Esta obra é recomendada para maiores de 18 anos. Todos os personagens têm 18 anos ou mais."
 
     menu:
-        "Yes, I am 18 years old or older.":
-            jump nome_jogador
-
-        "No, I am underage.":
-            sombra "Unfortunately, you will not be able to play this game. Thank you for your understanding!"
+        "Confirmo que tenho 18 anos ou mais.":
+            pass
+        "Sou menor de 18 anos.":
+            narrator "Este conteúdo não é adequado para menores de idade. Obrigado pela compreensão."
             return
 
-label nome_jogador:
-    scene bg city with fade
+    python:
+        if not nome or not nome.strip():
+            nome = "Jogador"
 
-    $ nome = renpy.input("Enter your name:", length=20)
-    $ nome = nome.strip()
-    if nome == "":
-        $ nome = "Player"
+    narrator "NIME é uma história de romance universitário, escolhas e convivência — focada em conexões humanas, não em conteúdo explícito."
 
-    sombra "Hello, [nome]. Welcome!"
+    # === PRÓLOGO: A CHEGADA ===
+    scene bg campus_morning with fade
+    play music campus_ambient fadein 2.0
 
-    jump aviso_jogo
+    narrator "A rodinha esquerda da minha mala travou pela terceira vez antes mesmo de eu cruzar o portão da Faculdade Solária."
+    narrator "Com o sol das oito da manhã batendo direto na nuca e a alça da mochila cortando meu ombro, eu parecia menos um calouro promissor e mais um fugitivo."
 
-label aviso_jogo:
-    scene bg city with fade
-    with dissolve
+    mc "Quarenta e sete reais e oitenta centavos."
 
-    sombra "All characters in this game are 18 years old or older."
-    sombra "Although it addresses mature relationships and themes, this is NOT a pornographic game."
-    sombra "Our focus is on narrative construction, romance, and choices with consequences."
-    sombra "We hope you enjoy your journey with responsibility and respect."
+    narrator "Bloqueei a tela do celular antes que o saldo da conta bancária me desse ainda mais azia. Na barra de notificações, a mensagem do dono da pensão continuava sem resposta."
+    narrator "A bolsa integral de Arte e Comunicação pagava minhas aulas, meus livros e até o bandejão. Só não pagava um teto."
 
-    jump tutorial_mecanicas
+    narrator "Ao meu redor, outros estudantes riam em grupos, segurando copos de café que custavam metade do meu orçamento semanal."
+    narrator "Eu precisava de um milagre, de um terceiro bico noturno ou de um banco de praça bem macio."
 
-label tutorial_mecanicas:
-    scene bg city with dissolve
-    
-    sombra "Before you begin your journey, [nome], let me explain how this world works..."
-    sombra "NIME is not just a story - it's an experience where your choices shape real relationships."
-    
-    menu:
-        "I want to learn about the game mechanics":
-            jump explicar_mecanicas
-        "I prefer to discover by playing":
-            sombra "I understand! Sometimes discovery is part of the fun."
-            sombra "But remember: in the top left corner you can always see how your relationships are evolving."
-            jump iniciar_aventura
+    narrator "Foi quando um papel torto, preso no canto inferior do mural de avisos do pátio, chamou minha atenção."
 
-label explicar_mecanicas:
-    scene bg city with dissolve
-    
-    # === RELATIONSHIP SYSTEM EXPLANATION ===
-    sombra "🏠 Welcome to NIME's relationship system!"
-    sombra "You will meet 6 unique characters, each with their own personality, dreams, and vulnerabilities."
-    
-    sombra "💕 In the top left corner, you'll see RELATIONSHIP LEVELS:"
-    sombra "🤝 Stranger → 🙂 Friend → 😊 Close Friend → 💖 Romantic"
-    
-    sombra "Each positive interaction strengthens your bonds. Each special moment creates lasting memories."
-    
-    # === CHOICE EXPLANATION ===
-    sombra "🎯 Your CHOICES have real consequences:"
-    sombra "• Some increase affinity with specific characters"
-    sombra "• Others affect multiple relationships"
-    sombra "• Special moments unlock when you show genuine empathy"
-    
-    sombra "🌱 Your EMPATHY LEVEL also matters - the more you care about others, the more special opportunities arise."
-    
-    # === SPECIAL MOMENTS EXPLANATION ===
-    sombra "✨ SPECIAL MOMENTS happen when true connections form:"
-    sombra "• Deep conversations that reveal vulnerabilities"
-    sombra "• Shared experiences that become precious memories"
-    sombra "• Realizations about love, friendship, and personal growth"
-    
-    sombra "📚 Your SHARED MEMORIES are recorded - each one represents a unique moment you created."
-    
-    # === GROWTH EXPLANATION ===
-    sombra "🌟 But here's the most important thing:"
-    sombra "This is not a game about 'conquering' someone. It's about mutual growth."
-    sombra "Each character has their own journey of self-discovery."
-    sombra "Your actions not only affect how they feel about you - but how they grow as people."
-    
-    # === ENDINGS EXPLANATION ===
-    sombra "🎭 There are multiple paths for your story:"
-    sombra "• Deep friendships that last a lifetime"
-    sombra "• Romantic relationships based on genuine connection"
-    sombra "• Personal growth that transforms you as a person"
-    sombra "• Memories that will stay with you forever"
-    
-    sombra "The choice is yours, [nome]. What kind of story will you create?"
-    
-    jump iniciar_aventura
+    mc "'Edital de Moradia Cultural — Rua Aurora, 57'?"
 
-label iniciar_aventura:
-    scene bg city with dissolve
-    
-    sombra "🌟 Your journey at Solária College is about to begin, [nome]."
-    sombra "You will meet:"
-    sombra "💼 Nicole - The strategist who dreams of helping artists"
-    sombra "🎬 Katia - The filmmaker who sees art in shadows"  
-    sombra "🏐 Larissa - The athlete who finds peace in movement"
-    sombra "🎨 Huey - The artist who sees magic in everything"
-    sombra "🎮 Samantha - The gamer who lives in fantasy worlds"
-    sombra "🧘 Camille - The spiritualist who feels the energies of the universe"
-    
-    sombra "Each one has their dreams, fears, and a unique story to tell."
-    sombra "But most importantly: each one can change, grow, and flourish..."
-    sombra "...depending on how you choose to connect with them."
-    
-    sombra "💫 What kind of story will you create together?"
-    sombra "That, my dear [nome], depends entirely on you."
-    
-    sombra "🏠 Welcome to Aurora Street, 57."
-    sombra "Your new home. Your new family. Your new life."
-    
-    # Epic transition to the first chapter
+    narrator "O carimbo da coordenação estava meio borrado, mas as palavras principais saltavam aos olhos: moradia gratuita para alunos de Arte e Comunicação. Sete vagas. Reunião extraordinária hoje, às oito e meia, no Auditório Principal."
+
+    narrator "Olhei para o relógio no celular. Oito e vinte e dois."
+
+    mc "Sete vagas. Moradia de graça no centro."
+
+    narrator "Ninguém oferece uma casa inteira sem cobrar algum preço escondido. Mas, com quarenta e sete reais no bolso, eu não tinha o luxo de desconfiar antes de entrar na sala."
+    narrator "Apertei a alça da mala, ignorei o protesto da rodinha quebrada e corri em direção ao auditório."
+
     scene black with fade
-    centered "{color=#FFD700}🌟 Your journey of human connections begins now... 🌟{/color}"
-    pause 2.0
-
     jump capitulo1

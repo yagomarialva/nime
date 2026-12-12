@@ -28,7 +28,7 @@ label evento_cap9_nicole:
                 narrator "Comecei a separar as peças. Nicole me observou pelo canto do olho, claramente impressionada com a minha rapidez."
                 nicole "Pra alguém que só veste camiseta de anime, você tem um senso cromático ótimo."
                 mc "A gente aprende as coisas convivendo com a patricinha da casa."
-                narrator "Ela riu, jogando o cabelo pra trás."
+                narrator "Ela riu, jogando os fios ruivos para trás."
                 nicole "Vem cá, me deixa arrumar essa sua gola amassada."
                 narrator "Ela se aproximou, quase encostando no meu peito, e ajustou a gola da minha jaqueta."
                 narrator "O perfume caro dela me invadiu. Ela olhou nos meus olhos de perto, sorrindo."

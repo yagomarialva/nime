@@ -8,7 +8,7 @@ label capitulo10_katia:
     
     narrator "Ela estava cercada por doze pilhas perfeitas de anotações. Seus olhos tremiam de exaustão."
     
-    katia "Se eu tirar 9.9 em Direito Administrativo, o comitê de reitoria não vai me indicar pro estágio de honra. Eu preciso do 10."
+    katia "Se eu tirar 9.9 em Legislação Audiovisual e Produção Executiva, o comitê de cinema não vai me indicar pro edital da mostra. Eu preciso do 10."
     
     mc "Katia, você já leu a mesma página cinco vezes nos últimos dez minutos."
     
@@ -36,10 +36,10 @@ label capitulo10_katia:
     
     $ init_clicker_game()
 label loop_clicker_katia:
-    call screen minigame_clicker
+    call screen minigame_clicker_cap10
     
     if _return == "lose":
-        katia "NÃO! DEIXA ESSES PAPÉIS AÍ, EU AINDA VOU LER O PRECEDENTE STF 432!"
+        katia "NÃO! DEIXA ESSES PAPÉIS AÍ, EU AINDA VOU LER A NORMATIVA DE INCENTIVO 432!"
         mc "Katia, me dá isso aqui. Tenta de novo, me entrega essas pastas!"
         $ init_clicker_game()
         jump loop_clicker_katia
@@ -57,7 +57,7 @@ label loop_clicker_katia:
     
     mc "E aí?"
     
-    katia "Eu tirei 9.8. Eu perdi o décimo porque não citei uma jurisprudência irrelevante."
+    katia "Eu tirei 9.8. Eu perdi o décimo porque não citei uma cláusula burocrática irrelevante."
     
     mc "Ah. Eu sinto muito."
     
@@ -75,4 +75,4 @@ label loop_clicker_katia:
     
     katia "Hoje à noite. O Poderoso Chefão, Parte 1. Não se atrase."
     
-    call end_of_chapter_validation("capitulo11")
+    call end_of_chapter_validation("capitulo11") from _call_end_of_chapter_validation_12

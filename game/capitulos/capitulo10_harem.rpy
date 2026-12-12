@@ -23,17 +23,17 @@ label capitulo10_harem:
     show larissa happy at right
     
     katia "Isso... na verdade, é um plano tático razoável."
-    larissa "Fechado! Se ela tentar ler jurisprudência depois das 22h, eu amarro ela numa cadeira."
+    larissa "Fechado! Se ela tentar ler edital de cinema depois das 22h, eu amarro ela numa cadeira."
     
     hide katia
     hide larissa
     
-    mc "Camille, sua prova de filosofia é abstrata, e a Huey precisa relaxar o cérebro das exatas lendo coisas humanas. Vocês duas vão fazer debate socrático na varanda."
+    mc "Camille, sua prova de filosofia é abstrata, e a Huey precisa sair um pouco do bloqueio criativo antes da entrega de História da Arte. Vocês duas vão fazer um debate socrático na varanda."
     
     show camille gentle at left
     show huey neutral at right
     
-    huey "Ouvir os argumentos místicos dela vai forçar meu cérebro a encontrar falhas lógicas. É um excelente exercício de depuração de código mental."
+    huey "Ouvir as metáforas da Camille sempre destrava novas imagens na minha cabeça. É um ótimo exercício para o traço e para a teoria."
     camille "E eu vou inundar seu espírito de luz. Namastê."
     
     hide camille
@@ -69,16 +69,16 @@ label loop_harem_game:
     
     narrator "Sexta-feira. O dia D. As notas foram afixadas."
     
-    show katia happy at left
-    show larissa happy at right
+    show katia happy at pos_6_1
+    show larissa happy at pos_6_2
     
     katia "O boletim de todo mundo... a média mais baixa foi o 7.5 da Larissa."
     larissa "7.5 É VITÓRIA NA PRORROGAÇÃO, BEBÊ!"
     
-    show nicole happy
-    show samantha happy
-    show camille gentle
-    show huey gentle
+    show nicole happy at pos_6_3
+    show samantha happy at pos_6_4
+    show camille gentle at pos_6_5
+    show huey gentle at pos_6_6
     
     narrator "A sala explodiu em comemoração."
     
@@ -102,16 +102,19 @@ label loop_harem_game:
     
     narrator "Elas olharam pra mim. Os sorrisos eram radiantes e cheios de carinho."
     
+    show katia happy at left
     katia "Você acordou. Idiota irresponsável. Você zerou sua barra de energia por nossa causa."
     
+    show nicole happy at right
     nicole "Mas... obrigada. Você salvou essa casa inteira."
     
     narrator "Huey sentou na borda do sofá, segurando uma caneca quente."
     
-    huey "Você é o núcleo processador central desta residência. Agora, descanse. Nós cuidamos do sistema."
+    show huey gentle at center
+    huey "Você é quem mantém todas as cores dessa casa em harmonia. Agora descansa. A gente cuida de você."
     
     narrator "Eu fechei os olhos de novo, com o cheiro da comida, do café e de lavanda."
     
     narrator "Eu não estava sozinho. E eu tinha a melhor família bagunçada do mundo."
     
-    call end_of_chapter_validation("capitulo11")
+    call end_of_chapter_validation("capitulo11") from _call_end_of_chapter_validation_2

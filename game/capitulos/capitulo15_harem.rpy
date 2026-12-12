@@ -20,7 +20,7 @@ label capitulo15_harem:
         hide samantha
         show katia happy at left
         show nicole happy at right
-        narrator "A vereadora Katia discutia de forma calorosa (e regada a drinks baratos) com Nicole, que contava rindo como fez a mãe surtar numa reunião familiar quando descobriu que Nicole vivia num romance poliamoroso com um grupo tão caótico."
+        narrator "A cineasta Katia discutia de forma calorosa (e regada a drinks baratos) com Nicole, que contava rindo como fez a mãe surtar numa reunião familiar quando descobriu que Nicole vivia num romance poliamoroso com um grupo tão caótico."
         
         hide katia
         hide nicole
@@ -34,4 +34,6 @@ label capitulo15_harem:
         narrator "Não era uma amizade exótica. Era uma família."
         narrator "Uma família de mulheres apaixonadas umas pelas outras e completamente devotas à vida insana e barulhenta que construímos em volta do meu eixo."
         narrator "Era, sem a menor sombra de dúvidas, a vitória definitiva."
+        jump creditos_finais
+    else:
         jump creditos_finais

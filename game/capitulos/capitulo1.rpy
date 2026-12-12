@@ -1,56 +1,88 @@
 label capitulo1:
-    # Desbloqueia o capítulo na galeria
+    # Desbloqueia o capítulo na galeria e marca progresso no Flowchart
+    if persistent.unlocked_chapters is None:
+        $ persistent.unlocked_chapters = []
     if "capitulo1" not in persistent.unlocked_chapters:
         $ persistent.unlocked_chapters.append("capitulo1")
+    $ played_chapters.add("capitulo1")
     
-    # === ABERTURA: A CASA DA RUA AURORA ===
+    # === ABERTURA: O AUDITÓRIO ===
     play music campus_ambient fadein 2.0
     
     scene bg auditorium with fade
 
-    narrator "O zumbido do ar condicionado era constante, quase como o som de uma respiração metálica tentando manter vivas as poucas pessoas na sala."
+    narrator "Entrei no auditório tentando fazer o mínimo de barulho possível com a mala, mas o zumbido constante do ar-condicionado já engolia qualquer passo."
     narrator "Éramos apenas três. Três estranhos convocados para a última reunião do 'Edital de Moradia Cultural'."
     
-    mc "Primavera... a estação em que o desespero financeiro nos faz assinar contratos que nem lemos direito."
+    mc "Início de semestre... a época em que o desespero financeiro nos faz assinar contratos que nem lemos direito."
     
-    narrator "Apoiei o rosto na mão. A bolsa do Edital era a minha única chance de me manter na Faculdade Solária sem precisar de três empregos."
-    
-    # Apresentando apenas Nicole e Katia
-    narrator "Duas fileiras à frente, uma garota loira lia o edital impresso com uma postura tão rígida que parecia usar os papéis como um escudo contra o mundo. O nome dela era Nicole."
-    narrator "Longe dela, na última fileira, uma garota de cabelos escuros rabiscava algo furiosamente em um caderno. Ela mastigava chiclete ruidosamente, ignorando a tensão no ar. Essa era a Katia."
+    narrator "Duas fileiras à frente, uma garota ruiva de postura impecável segurava o edital impresso como quem segura um escudo, sublinhando parágrafos com uma caneta dourada."
+    narrator "Longe dela, na última fileira, uma garota vestida de preto rabiscava algo furiosamente em um caderno. Mastigava chiclete sem pressa, alheia à tensão da sala."
     
     mc "Três pessoas lutando por um teto grátis..."
 
     # === O DISCURSO DO PROFESSOR WENDELL ===
     show professor_wendell neutral at center
     
-    narrator "O Professor Wendell Garcez subiu ao palco. Ele caminhava com o equilíbrio de quem conhecia todos os segredos do campus."
+    narrator "O Professor Wendell Garcez subiu ao palco com a calma de quem conhecia cada rachadura daquele prédio."
     
     professor_wendell "Bem-vindos. Vocês são os três primeiros selecionados do Edital da Rua Aurora, 57."
     
-    narrator "A garota loira, Nicole, levantou a mão quase imediatamente."
+    show nicole neutral at left
+    narrator "A garota ruiva levantou a mão antes mesmo que ele terminasse a frase."
     
-    nicole "Com licença, Professor. O edital mencionava seis vagas. Onde estão os outros?"
+    nicole "Com licença, Professor. O edital mencionava sete vagas. Onde estão os outros?"
     
-    professor_wendell "Uma excelente observação, Nicole. Os outros três desistiram quando leram as letras miúdas. As vagas remanescentes serão preenchidas nas próximas semanas."
+    professor_wendell "Uma excelente observação, Nicole. Os outros quatro desistiram quando leram as letras miúdas. As vagas remanescentes serão preenchidas nas próximas semanas."
     
-    narrator "Katia estourou uma bola de chiclete. O som ecoou pelo auditório vazio."
+    show katia neutral at right
+    narrator "Na última fileira, a garota de preto estourou uma bola de chiclete. O estalo ecoou pelo auditório vazio."
     
-    katia "Letras miúdas? Você quer dizer a parte em que a casa tá caindo aos pedaços e nós somos a mão de obra escrava pra restaurar?"
+    katia "Letras miúdas? Você quer dizer a parte em que a casa tá caindo aos pedaços e nós somos a mão de obra grátis pra restaurar?"
     
     professor_wendell "Eu prefiro o termo 'Projeto de Restauração Colaborativa', Katia."
     
-    narrator "Ele deu um passo à frente. Os olhos dele eram afiados."
+    narrator "Ele deu um passo à frente, o olhar atento percorrendo nós três."
     
     professor_wendell "A casa é antiga. O teto vaza. A pintura está descascando. Vocês têm moradia gratuita, mas precisam consertá-la e manter uma média acadêmica excelente. Falhem em qualquer um dos dois, e o edital é cancelado para todos."
-    professor_wendell "Vocês precisam uns dos outros. Estão dispensados. As chaves estão na portaria."
+    professor_wendell "Vocês precisam uns dos outros. As chaves estão na portaria."
     
     hide professor_wendell
-    
-    # === PREPARAÇÃO DO MAPA E EVENTOS ===
-    narrator "O discurso foi curto e ameaçador. A sobrevivência na Solária dependia da nossa capacidade de não nos matarmos."
-    
-    mc "Bom, acho que é hora de explorar um pouco antes de ir para o desastre em que me meti."
+    hide nicole
+    hide katia
+
+    # === CHEGADA À RUA AURORA, 57 ===
+    scene bg rua_aurora with fade
+
+    narrator "Meia hora depois, estávamos diante do portão de ferro da Rua Aurora, 57. O casarão tinha paredes descascadas, hera subindo pela caixa de correio torta e o ar teimoso de quem sobreviveu a décadas de abandono."
+
+    mc "É... definitivamente não é um apartamento mobiliado."
+
+    scene bg sala_estar_baguncada with dissolve
+
+    narrator "Quando a porta pesada rangeu e cedeu, o cheiro de madeira antiga e poeira nos atingiu de frente. Um feixe de sol atravessava a sala, iluminando caixas empilhadas e móveis cobertos por lençóis."
+
+    show nicole angry at left
+    nicole "Tem uma infiltração no canto do teto. E zero planejamento de limpeza. Precisamos dividir as tarefas hoje mesmo, ou isso aqui vai virar um foco de mofo antes de sexta."
+
+    show katia happy at right
+    narrator "Katia jogou a mochila numa poltrona velha, levantando uma nuvem de pó, e sorriu de canto."
+
+    katia "Relaxa, presidente do grêmio. O lugar tem charme. Parece exatamente o cenário onde um assassino de filme italiano dos anos setenta começa a caçar universitários."
+
+    nicole "Você consegue levar alguma coisa a sério por cinco minutos?"
+
+    katia "Se eu levar a sério, eu choro. Vou garantir o quarto mais escuro do segundo andar antes que apareça um fantasma."
+
+    mc "Ei, espera — a gente nem decidiu quem fica com qual quarto ainda!"
+
+    narrator "Mas Nicole já anotava algo freneticamente no bloco, murmurando que ia até a biblioteca pesquisar materiais de restauração baratos."
+    narrator "Katia, por sua vez, aproveitou a distração para escapar pela porta com a desculpa de 'resolver umas coisas no cinema do campus'."
+
+    hide nicole
+    hide katia
+
+    mc "Bom... parece que sobrei sozinho com a poeira. Melhor dar uma volta pelo campus antes de encarar essa faxina."
     
     # Inicializando stats
     $ dia_atual = 1
@@ -104,7 +136,7 @@ label loop_mapa_cap1:
 label capitulo1_final:
     scene bg quarto_protagonista_noite with fade
     
-    narrator "A primeira semana na Rua Aurora foi exaustiva. Me joguei na cama, sentindo cada músculo do corpo reclamar."
+    narrator "Os primeiros dias na Rua Aurora foram exaustivos. Me joguei na cama, sentindo cada músculo do corpo reclamar."
     
     mc "Sobrevivemos... Pelo menos por agora."
     
@@ -114,7 +146,7 @@ label capitulo1_final:
     
     # Tentativa de tocar um som se existir. Evitamos crash usando condicional ou omitindo o arquivo físico e deixando só a narração
     # play sound "glass_shatter.ogg"
-    narrator "CRASH!"
+    narrator "Um estilhaço seco e violento cortou o silêncio da casa."
     
     narrator "O barulho foi agudo e violento. Vidro quebrando no andar de baixo. Seguido por um silêncio mortal."
     
@@ -124,15 +156,15 @@ label capitulo1_final:
     
     scene bg sala_jantar with dissolve
     
-    narrator "A luz pálida da rua iluminava a cozinha através da janela. Havia cacos de um prato espalhados pelo chão."
-    narrator "E no canto, encolhida nas sombras, estava a garota que eu achava ser a mais forte e sarcástica de nós."
-    narrator "Ela estava chorando silenciosamente, abraçada aos próprios joelhos, sussurrando para o vazio."
+    narrator "A luz pálida do poste entrava pela janela da cozinha. Havia cacos de um copo espalhados pelo chão."
+    narrator "No canto escuro, encolhida ao lado de uma mochila de rodinhas abarrotada, havia uma silhueta que não era nem da Nicole, nem da Katia."
+    narrator "Ela abraçava os próprios joelhos, respirando rápido, com as mãos trêmulas cobrindo o rosto."
     
-    "???" "Eles me acharam... Eu não posso... Eles me acharam..."
+    "???" "Não era pra ter ninguém acordado... droga, eu estraguei tudo..."
     
-    mc "Ei... o que..."
+    mc "Ei... quem tá aí?"
     
-    narrator "Ela levantou o rosto. O olhar dela cruzou com o meu. Puro terror."
+    narrator "Ela levantou o rosto de repente. Na penumbra, nossos olhares se cruzaram — o susto dela era tão grande quanto o meu."
     
     scene black with fade
     

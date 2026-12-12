@@ -261,10 +261,22 @@ screen quick_menu():
             textbutton _("Celular") action Show("celular_ui")
             textbutton _("Status") action ToggleScreen("player_hud")
             textbutton _("Flowchart") action ShowMenu("chapter_select") text_color "#ffaa00" text_hover_color "#ffffff"
-            textbutton _("Hacker") action Function(hacker_mode) text_color "#00ff00" text_hover_color "#ffffff"
+            textbutton _("Hacker") action Show("hacker_code_modal") text_color "#00ff00" text_hover_color "#ffffff"
+
+default dev_hacker_mode_enabled = False
 
 init python:
+    def try_activate_hacker_mode(code):
+        if (code or "").strip().lower() == "murakami":
+            store.dev_hacker_mode_enabled = True
+            hacker_mode()
+            renpy.hide_screen("hacker_code_modal")
+        else:
+            renpy.notify(__("Código inválido."))
+
     def hacker_mode():
+        if not store.dev_hacker_mode_enabled:
+            return
         store.player_stats["energy"] = 100
         store.player_stats["intelligence"] = 100
         store.player_stats["charisma"] = 100
@@ -281,6 +293,37 @@ init python:
         store.points_huey = 100
         
         renpy.notify("Modo Hacker: Atributos, Dinheiro e Afinidades no MÁXIMO!")
+
+screen hacker_code_modal():
+    modal True
+    zorder 300
+    default hacker_code = ""
+
+    add Solid("#000000aa")
+
+    frame:
+        xalign 0.5
+        yalign 0.5
+        padding (32, 24)
+        background Solid("#161b22")
+
+        vbox:
+            spacing 16
+            xalign 0.5
+
+            text _("Digite o código:") size 26 color "#00ff00" bold True xalign 0.5
+
+            frame:
+                xsize 360
+                padding (12, 8)
+                background Solid("#0d1117")
+                input value ScreenVariableInputValue("hacker_code") length 32 size 24 color "#ffffff"
+
+            hbox:
+                spacing 18
+                xalign 0.5
+                textbutton _("Ativar") action Function(try_activate_hacker_mode, hacker_code) text_color "#00ff00" text_hover_color "#ffffff"
+                textbutton _("Cancelar") action Hide("hacker_code_modal") text_color "#aaaaaa" text_hover_color "#ffffff"
 
 ## This code ensures that the quick_menu screen is displayed in-game, whenever
 ## the player has not explicitly hidden the interface.
@@ -384,7 +427,7 @@ screen main_menu():
             if hasattr(persistent, 'language') and persistent.language:
                 lang = persistent.language
                 if lang == "pt":
-                    renpy.change_language("portuguese")
+                    renpy.change_language(None)
                 else:
                     renpy.change_language("english")
             else:
@@ -791,6 +834,12 @@ screen preferences():
                     textbutton _("Unseen Text") action Preference("skip", "toggle")
                     textbutton _("After Choices") action Preference("after choices", "toggle")
                     textbutton _("Transitions") action InvertSelected(Preference("transitions", "toggle"))
+
+                vbox:
+                    style_prefix "radio"
+                    label _("Language")
+                    textbutton "English" action Function(change_language, "en")
+                    textbutton "Português" action Function(change_language, "pt")
 
                 ## Additional vboxes of type "radio_pref" or "check_pref" can be
                 ## added here, to add additional creator-defined preferences.

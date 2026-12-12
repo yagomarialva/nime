@@ -49,4 +49,4 @@ label capitulo12_harem:
             narrator "Nas ruas, minhas malas foram jogadas na calçada pela Samantha. Nenhuma delas olhou para trás. Fui exilado do grupo para sempre."
             
     scene black with fade
-    call end_of_chapter_validation("capitulo13")
+    call end_of_chapter_validation("capitulo13") from _call_end_of_chapter_validation_24

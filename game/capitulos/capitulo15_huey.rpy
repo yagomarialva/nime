@@ -20,5 +20,7 @@ label capitulo15_huey:
         narrator "Ela puxou minha gravata de forma abrupta, quebrando todo o protocolo de classe daquele lugar requintado."
         huey "Os críticos franceses disseram que a minha musa inspiradora é brilhante."
         mc "A obra deles é muito melhor pessoalmente."
-        narrator "No meio dos flashes e das câmeras internacionais, nós nos beijamos na frente da nossa pintura. Nós éramos a verdadeira obra prima de Huey."
+        narrator "No meio dos flashes e das câmeras internacionais, nós nos beijamos na frente da nossa pintura. Nós éramos a verdadeira obra-prima de Huey."
+        jump creditos_finais
+    else:
         jump creditos_finais

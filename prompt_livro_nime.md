@@ -23,7 +23,7 @@ Escreva um livro de exatamente 10 páginas baseado no visual novel "NIME", trans
 
 1. **Nicole** - Comunicação estratégica e planejamento financeiro
    - **Personalidade:** Organizada, determinada, pragmática, líder natural
-   - **Aparência:** Cabelos loiros/dourados médios e bem arrumados, olhos claros (azuis ou verdes), altura média-alta (1,68m), postura elegante e confiante. Veste-se de forma profissional mesmo no casual, sempre impecável
+   - **Aparência:** Cabelos ruivos médios e bem arrumados, olhos claros (azuis ou verdes), altura média-alta (1,68m), postura elegante e confiante. Veste-se de forma profissional mesmo no casual, sempre impecável
    - **Cor temática:** Rosa/Pink (#FF69B4)
 
 2. **Katia** - Cineasta em formação

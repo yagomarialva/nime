@@ -3,6 +3,6 @@
 # game/cenas/parque.rpy:5
 translate en park_8ad32046:
 
-    # p "Aqui no parque é tão tranquilo..."
-    p "Aqui no parque é tão tranquilo..."
+    # mc "Aqui no parque é tão tranquilo..."
+    mc "Aqui no parque é tão tranquilo..."
 

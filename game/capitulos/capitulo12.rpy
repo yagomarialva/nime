@@ -4,9 +4,9 @@ label capitulo12:
         
     scene bg faculdade with fade
     
-    narrator "As férias de inverno acabaram tão rápido quanto começaram."
+    narrator "As férias de fim de ano acabaram tão rápido quanto começaram."
     
-    narrator "A neve derreteu, os casacos grossos voltaram para os armários, e o campus da universidade voltou a fervilhar com o barulho dos alunos."
+    narrator "O calor preguiçoso de janeiro deu lugar à correria, e o campus da universidade voltou a fervilhar com o barulho dos alunos."
     
     narrator "Este era o último semestre. A reta final. O momento em que o futuro deixava de ser uma ideia distante e passava a ser uma realidade ameaçadora."
     
@@ -16,6 +16,9 @@ label capitulo12:
     
     narrator "O universo parecia ter guardado o pior obstáculo exatamente para o final."
     
+    if not hasattr(store, 'escolha_fogos'):
+        $ escolha_fogos = "grupo"
+
     if escolha_fogos == "larissa":
         jump capitulo12_larissa
     elif escolha_fogos == "camille":
@@ -28,5 +31,5 @@ label capitulo12:
         jump capitulo12_nicole
     elif escolha_fogos == "huey":
         jump capitulo12_huey
-    elif escolha_fogos == "harem" or escolha_fogos == "grupo":
+    else:
         jump capitulo12_harem

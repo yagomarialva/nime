@@ -1,5 +1,6 @@
 label evento_cap9_larissa:
     scene bg ginasio with dissolve
+    play music "music/quadra_de_voley.mp3" fadein 1.0
     
     narrator "O ginásio estava barulhento. A barraca da Larissa era, na verdade, apenas uma mesa de madeira robusta com um cartaz: 'Derrote a Fera e Ganhe um Doce'."
     
@@ -28,7 +29,7 @@ label evento_cap9_larissa:
                 $ update_player_stat("energy", -15)
                 mc "Prepara o algodão doce. Eu ajudei a lixar as paredes de casa, meus braços estão de aço."
                 narrator "Sentei na frente dela. Nossas mãos se apertaram."
-                narrator "O toque da mão da Larissa era firme, calejado do boxe, mas estranhamente quente."
+                narrator "O toque da mão da Larissa era firme, calejado das quadras de vôlei, mas estranhamente quente."
                 narrator "Katia, que passava por ali, gritou: 'Vai, Larissa! Quebra ele!'"
                 narrator "Nós fizemos força. Eu resisti o máximo que pude. Por um segundo, vi Larissa corar pelo esforço... ou talvez por eu estar segurando a mão dela com tanta força."
                 larissa "Você... tá mais forte... do que eu pensava!"
@@ -37,7 +38,7 @@ label evento_cap9_larissa:
                 narrator "Ela me entregou o doce, ainda ofegante, com um sorriso brilhante que fez meu coração errar a batida."
                 $ add_affinity_points("larissa", 20)
             else:
-                mc "Eu ia tentar, mas meus braços ainda tão doendo da lixa do Professor Wendell."
+                mc "Eu ia tentar, mas meus braços ainda tão doendo de lixar as paredes pra inspeção do Professor Wendell."
                 larissa "Hahaha! Deixa pra próxima então. Fica no balcão cobrando os tickets pra mim."
                 $ add_affinity_points("larissa", 10)
                 

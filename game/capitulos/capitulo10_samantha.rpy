@@ -47,7 +47,7 @@ label loop_sequence_samantha:
     
     narrator "Ela fechou o notebook com força e pulou no meu pescoço. Eu tropecei pra trás com o impacto."
     
-    samantha "Você tem noção do quão épico você foi? Ninguém, em toda a minha lista de contatos, faria um all-nighter lendo documentação de MySQL por mim."
+    samantha "Você tem noção do quão épico você foi? Ninguém, em toda a minha lista de contatos, viraria a madrugada lendo documentação de MySQL por mim."
     
     mc "Eu não sou um contato qualquer."
     
@@ -57,4 +57,4 @@ label loop_sequence_samantha:
     
     samantha "Que tal um jogo em co-op agora? Mas dessa vez... sem monitores."
     
-    call end_of_chapter_validation("capitulo11")
+    call end_of_chapter_validation("capitulo11") from _call_end_of_chapter_validation_15

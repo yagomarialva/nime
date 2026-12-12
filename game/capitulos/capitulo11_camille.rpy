@@ -1,11 +1,12 @@
 label capitulo11_camille:
     scene bg jardim_botanico with fade
+    play music "music/jardins.mp3" fadein 1.0
     
     narrator "Camille me levou ao Jardim Botânico para a 'festa das luzes solsticiais'. Árvores iluminadas refletiam num lago imenso."
     
     show camille happy at center
     
-    camille "As constelações de inverno estão visíveis hoje. Consegue sentir como as energias ficam mais densas com o frio?"
+    camille "As constelações de verão estão nítidas hoje. Consegue sentir como a brisa morna da noite deixa as energias mais leves?"
     mc "Tudo que eu sinto é o cheiro de lavanda e o fato de você estar linda essa noite."
     
     show camille blush at center
@@ -31,6 +32,8 @@ label loop_const_camille:
     narrator "Ela se inclinou. Suas roupas cheiravam a incenso, mas seus lábios tinham o gosto doce da maçã do amor que dividimos."
     
     scene bg jardim_botanico with dissolve
-    narrator "Sob o céu de inverno, nossos mapas astrais finalmente se alinharam de forma inegável."
     
-    call end_of_chapter_validation("capitulo12")
+    play music "music/jardins.mp3" fadein 1.0
+    narrator "Sob o céu estrelado de dezembro, nossos mapas astrais finalmente se alinharam de forma inegável."
+    
+    call end_of_chapter_validation("capitulo12") from _call_end_of_chapter_validation_16

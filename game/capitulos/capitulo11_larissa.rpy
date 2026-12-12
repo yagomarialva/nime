@@ -39,4 +39,4 @@ label loop_ice_larissa:
     scene bg cidade_neve with dissolve
     narrator "Foi o nosso primeiro beijo sem a pressão de jogos ou estudos. Apenas nós dois, deslizando na pista."
     
-    call end_of_chapter_validation("capitulo12")
+    call end_of_chapter_validation("capitulo12") from _call_end_of_chapter_validation_20

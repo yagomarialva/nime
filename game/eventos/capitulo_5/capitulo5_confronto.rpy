@@ -31,7 +31,7 @@ label capitulo5_confronto:
         
         "Mãe da Nicole" "Isso é um truque ridículo. Eu vou ligar para o reitor..."
         
-        show katia angry at right
+        show katia angry at center
         katia "E dizer o quê? Que você tentou subornar alunos do edital cortando a grana da própria filha pra forçar uma quebra de contrato?"
         
         show larissa happy at right
@@ -71,9 +71,9 @@ label capitulo5_confronto:
     
     narrator "Katia abraçou Nicole. Um abraço desajeitado, mas que provava que as duas haviam enterrado o machado de guerra."
     
-    narrator "Tudo parecia perfeito. A harmonia que nós passamos cinco capítulos construindo finalmente estava sólida."
+    narrator "Tudo parecia finalmente no lugar. A harmonia que nós levamos semanas para construir estava ali, inteira."
     
-    play sound "spark.ogg"
+    # play sound "spark.ogg"  # SFX ausente no repositório
     
     narrator "E então, um estouro surdo veio do teto."
     

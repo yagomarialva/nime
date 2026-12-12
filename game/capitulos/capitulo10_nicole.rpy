@@ -83,4 +83,4 @@ label loop_diplomacia_nicole:
     
     nicole "Você me fez ficar. Agora você vai ter que me aturar."
     
-    call end_of_chapter_validation("capitulo11")
+    call end_of_chapter_validation("capitulo11") from _call_end_of_chapter_validation_14

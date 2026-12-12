@@ -10,7 +10,7 @@ label evento_cap7_huey:
     
     mc "Deu tela azul no cérebro da artista?"
     
-    huey "Há muito movimento... O mar não fica parado pra eu processar a refração. Como eu posso moldar algo na areia se o modelo de inspiração é caótico?"
+    huey "Tem movimento demais... A luz muda na água antes que eu consiga captar o tom. Como esculpir na areia se a minha referência não para quieta?"
     
     mc "A ideia de um castelo de areia é que ele é temporário, Huey. Você não pinta ele, você esculpe."
     
@@ -28,7 +28,7 @@ label evento_cap7_huey:
                 narrator "Eu peguei um graveto e desenhei uma planta baixa complexa na areia úmida."
                 mc "A gente cava um fosso ao redor para que a maré alimente o sistema de defesa, e não destrua o castelo. Usamos a concha para a textura das ameias."
                 narrator "A mente de Huey voltou a funcionar a mil por hora. Os olhos dela brilharam."
-                huey "Sim! A criatividade da impermanência! Nós seremos os deuses da sílica!"
+                huey "Sim! A beleza do que é passageiro! Vamos erguer um império que dura até a próxima maré!"
                 narrator "Nós passamos as próximas duas horas focados. Sujos de areia, sob o sol forte, erguemos uma réplica de areia de um forte medieval que fez até os turistas pararem para tirar foto."
                 narrator "Huey deu um sorriso enorme, um raro momento de pura alegria focada."
                 $ add_affinity_points("huey", 25)

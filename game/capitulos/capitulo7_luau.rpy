@@ -4,7 +4,7 @@ label capitulo7_luau:
     
     narrator "O sol finalmente mergulhou no oceano. A brisa salgada da noite tomou conta."
     
-    narrator "Larissa, com sua teimosia lendária, acendeu uma pequena fogueira na areia bem em frente à cabana. Todas nós nos juntamos em volta, assando marshmallows baratos."
+    narrator "Larissa, com sua teimosia lendária, acendeu uma pequena fogueira na areia bem em frente à cabana. Todos nós nos juntamos em volta, assando marshmallows baratos."
     
     show nicole bikini at right
     
@@ -24,19 +24,19 @@ label capitulo7_luau:
     
     mc "A caixa misteriosa."
     
-    narrator "No desespero da fuga do incêndio na manhã seguinte, eu tinha enfiado o pequeno cofre que achei nas cinzas da casa dentro da minha bolsa."
+    narrator "Antes de entrarmos na van depois do incêndio, eu tinha enfiado na mochila um pequeno cofre de metal que achei entre as cinzas do segundo andar."
     
     narrator "Aproveitando a luz alaranjada da fogueira, comecei a fuçar no trinco de latão queimado. O calor do incêndio havia amolecido o metal."
     
     narrator "Dei uma forçada final com o cabo de uma colher."
     
-    play sound "spark.ogg"
+    # play sound "spark.ogg"  # SFX ausente no repositório
     
     narrator "O cadeado cedeu e a tampa abriu com um estalo seco."
     
     mc "Vamos ver o que a Rua Aurora, 57 esconde..."
     
-    narrator "Não tinha ouro ou dinheiro. Havia apenas fotos antigas em preto e branco, um colar de contas desgastado (semelhante ao estilo da Camille), e um caderno de couro grosso."
+    narrator "Não tinha ouro ou dinheiro. Havia apenas fotos antigas em preto e branco, um colar de contas desgastado que lembrava muito os que Camille costumava usar, e um caderno de couro grosso."
     
     narrator "Abri o caderno. A caligrafia era rebuscada. E a data da primeira página era clara:"
     
@@ -53,6 +53,8 @@ label capitulo7_luau:
     narrator "A casa da Rua Aurora não era um projeto de caridade estudantil."
     
     narrator "Nós éramos parte de um experimento sinistro que durava cinquenta anos."
+    
+    narrator "Olhei para as seis rindo em volta da fogueira. Eu não podia jogar essa sombra em cima delas agora — não na única noite de paz que tiveram. Mas assim que voltássemos para a Rua Aurora, eu ia descobrir a verdade por trás daquelas paredes."
     
     scene black with fade
     

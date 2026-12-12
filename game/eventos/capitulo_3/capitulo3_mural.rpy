@@ -10,7 +10,7 @@ label capitulo3_mural:
     
     show huey neutral at left
     
-    huey "A arte não destrói. Ela... reorganiza a dor."
+    huey "Não precisa ser perfeito. Só precisa ser nosso."
     
     show larissa happy at center
     
@@ -34,9 +34,9 @@ label capitulo3_mural:
     
     larissa "Desculpa! Eu... eu calculei mal a força. Meu joelho cedeu de novo e eu..."
     
-    camille "Respirem. Onde há caos, há fertilidade para o novo."
+    camille "Calma, respirem. Às vezes o erro mostra o caminho."
     
-    samantha "Isso é um evento Quick Time! Alguém aperta [[X] para limpar!"
+    samantha "Ok, isso escalou rápido! Alguém pega um pano!"
     
     narrator "Eu olhei para Huey, esperando que ela entrasse em pânico com a destruição do seu ambiente de trabalho."
     narrator "Em vez disso, os olhos dela estavam cravados na poça de tinta magenta se misturando com os respingos amarelos no jornal."
@@ -60,7 +60,7 @@ label capitulo3_mural:
     
     narrator "O silêncio confortável caiu sobre a casa. Fui até o corredor pegar algumas toalhas."
     
-    play sound "ringtone.ogg"
+    # play sound "ringtone.ogg"  # SFX ausente no repositório
     
     narrator "O toque estridente de um celular cortou o silêncio. Vinha do corredor."
     

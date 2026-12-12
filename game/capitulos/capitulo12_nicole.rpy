@@ -9,16 +9,16 @@ label capitulo12_nicole:
     
     mc "Nicole! Você se cortou? O que aconteceu?"
     
-    nicole "O flat... Ela descobriu que o contrato do flat foi cancelado há meses. Ela me ligou gritando."
+    nicole "O flat... Ela descobriu que eu recusei o flat há meses e continuei morando aqui. Ela me ligou gritando."
     
     narrator "Nicole respirava com dificuldade, entrando em pânico."
     
     nicole "Ela cortou o cartão. Ela ligou pra reitoria e cortou o pagamento da mensalidade. Ela disse que eu vou voltar pra casa amanhã, ou vou morar na rua."
     
-    nicole "Eu não sei fazer nada, player! Eu não tenho dinheiro pra pagar a faculdade, eu não tenho dinheiro pra comer! Eu não sei ser pobre!"
+    nicole "Eu não sei fazer nada, [nome]! Eu não tenho dinheiro pra pagar a faculdade, eu não tenho dinheiro pra comer! Eu não sei ser pobre!"
     
     menu:
-        "Você não precisa do dinheiro dela. Vamos arrumar um emprego juntas, e processá-la pela autonomia.":
+        "Você não precisa do dinheiro dela. Vamos arrumar um emprego juntos, e processá-la pela autonomia.":
             $ store.status_nicole = "romance"
             mc "Ei, olha pra mim. Você é a garota mais inteligente que eu conheço. Você fez projetos incríveis nesse semestre."
             mc "Vamos arrumar um emprego de meio período, mesmo que pague pouco. E eu ajudo você com a papelada pra se emancipar financeiramente. Nós vamos sobreviver juntas."
@@ -46,4 +46,4 @@ label capitulo12_nicole:
             nicole "Eu não preciso de um covarde me julgando. Sai da minha frente. Pega as suas coisas e me deixa em paz!"
             
     scene black with fade
-    call end_of_chapter_validation("capitulo13")
+    call end_of_chapter_validation("capitulo13") from _call_end_of_chapter_validation_28

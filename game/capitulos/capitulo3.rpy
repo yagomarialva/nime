@@ -12,24 +12,24 @@ label capitulo3:
     
     nicole "Muito bem. O plano de ação é simples. Precisamos de uma obra que comunique 'jovens acadêmicos revitalizando o patrimônio'."
     
-    narrator "No centro da sala, a nossa suposta salvação parecia estar em curto-circuito. Huey encarava a parede descascada da sala com a intensidade de quem tenta ler mentes."
+    narrator "No centro da sala, a nossa recém-chegada — que tinha aparecido na noite anterior bem no meio da crise da conta de luz — parecia em outro planeta. Huey encarava a parede descascada da sala com a intensidade de quem procura um desenho escondido nas rachaduras."
     
     # Não existe um sprite exato chamado huey_neutral ou algo assim, o user só falou 'huey sad' antes, mas vamos tentar neutral e lidar com a imagem dps
     show huey neutral at left
     
-    huey "...Ocre. Tem um subtexto de ocre nessa parede. Um eco de... desespero de 1970."
+    huey "...Tem um resto de ocre debaixo dessa tinta branca. Parece que a casa inteira tá cansada."
     
     mc "Huey, a gente não vai restaurar a parede. A gente precisa criar uma arte nova em cima dela. Um mural."
     
-    huey "Mas como eu posso impor minhas cores sobre uma parede que ainda está chorando o seu passado? As texturas estão gritando comigo."
+    huey "Não dá pra só passar tinta por cima se a parede ainda tá descascando. A gente precisa ouvir o que o lugar já tem."
     
-    narrator "Ao contrário da Samantha, que se escondia das pessoas por medo, a Huey simplesmente não estava na mesma frequência de rádio que o resto da humanidade. Para ela, o mundo era um quadro abstrato constante."
+    narrator "Huey falava baixo, os dedos ainda manchados de grafite, alheia à urgência na sala."
     
     katia "Ótimo. Nossa artista fuma as tintas em vez de pintar com elas."
     
     nicole "Concentre-se, Huey! Precisamos de um rascunho até o meio-dia!"
     
-    huey "O meio-dia tem uma luz muito agressiva... o amarelo queima as ideias..."
+    huey "A luz do meio-dia é dura demais... eu me perco quando todo mundo fica olhando..."
     
     narrator "Antes que Nicole pudesse gritar, a campainha tocou."
     narrator "Na verdade, não foi a campainha. Foi um sino de vento batendo contra a madeira da porta."
@@ -40,15 +40,15 @@ label capitulo3:
     
     show camille neutral at center
     
-    narrator "Uma garota de cabelos escuros e olhar sereno estava parada na varanda. Ela usava roupas leves e carregava duas malas imensas e um vaso gigantesco de espada-de-são-jorge."
+    narrator "Uma garota de cabelos longos castanho-claros e olhar sereno estava parada na varanda. Ela usava roupas leves e carregava duas malas imensas e um vaso gigantesco de espada-de-são-jorge."
     
-    "???" "As correntes de energia desta casa estão completamente obstruídas. A madeira daqui respira raiva."
+    "???" "O ar aqui dentro tá bem pesado, não tá? Dá pra sentir da varanda."
     
-    mc "E você é... o controle de pragas astrais?"
+    mc "Você também veio pelo edital, ou tá vendendo incenso?"
     
-    camille "Sou Camille. A sexta moradora."
+    camille "Sou Camille. A sétima moradora — a última vaga do edital."
     
-    narrator "Ela passou por mim com uma naturalidade assustadora, deixando as malas pesadíssimas no chão como se não pesassem nada."
+    narrator "Ela passou por mim com uma naturalidade desconcertante, deixando as malas pesadíssimas no chão como se não pesassem nada."
     
     scene bg sala_jantar with dissolve
     
@@ -56,21 +56,21 @@ label capitulo3:
     show nicole angry at right
     show huey neutral at left
     
-    camille "Paz profunda a todas. Eu sinto muito a vibração de controle vindo de você, loirinha. E você..."
-    narrator "Camille olhou para Huey."
-    camille "Sua aura é completamente magenta. Brilhante, porém dispersa."
+    camille "Oi, gente. Desculpa chegar assim... Nossa, você parece prestes a explodir de estresse."
+    narrator "Depois de olhar para Nicole, Camille voltou os olhos claros para Huey."
+    camille "Já você... tem uma energia boa, só tá meio perdida no barulho."
     
-    huey "Magenta... é uma boa cor para o desespero de 1970."
+    huey "Acho que eu precisava mesmo de um pouco de silêncio..."
     
-    nicole "Mas que loucura é essa?! A casa já está um caos e mandam uma mística no meio do prazo do edital?"
+    nicole "Mas que loucura é essa?! A casa já está um caos e mandam mais gente bem no meio do prazo do edital?"
     
-    camille "Não se preocupe com o prazo. O tempo é uma construção ilusória. Aceite um chá de erva-cidreira e o mural vai fluir."
+    camille "Respira um pouco. Se a gente fizer um chá e baixar a poeira, esse mural sai antes do que vocês imaginam."
     
     hide nicole
     hide huey
     hide camille
     
-    mc "E assim, nossa formação estava completa. Seis personalidades presas numa casa velha, tentando pintar um mural para salvar a própria pele."
+    mc "E assim, nossa formação estava completa. Sete pessoas completamente diferentes presas numa casa velha, tentando pintar um mural para salvar a própria pele."
     
     # === LOOP DO MAPA CAP 3 ===
     $ dia_atual = 3

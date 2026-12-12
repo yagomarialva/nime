@@ -27,4 +27,4 @@ label capitulo14_nicole:
         
     scene black with fade
     centered "{i}Alguns anos depois...{/i}"
-    call end_of_chapter_validation("capitulo15")
+    call end_of_chapter_validation("capitulo15") from _call_end_of_chapter_validation_49

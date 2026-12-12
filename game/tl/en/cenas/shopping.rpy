@@ -3,6 +3,6 @@
 # game/cenas/shopping.rpy:5
 translate en shopping_a0b8a8c1:
 
-    # p "Eu adoro o shopping, sempre tem muitas lojas legais!"
-    p "Eu adoro o shopping, sempre tem muitas lojas legais!"
+    # mc "Eu adoro o shopping, sempre tem muitas lojas legais!"
+    mc "Eu adoro o shopping, sempre tem muitas lojas legais!"
 

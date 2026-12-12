@@ -7,9 +7,9 @@ label capitulo10_camille:
     
     mc "A prova de Filosofia Moderna é amanhã, Camille. Seus cadernos estão intactos."
     
-    camille "Os iluministas tentaram categorizar a alma em caixas racionais. Eu me recuso a alimentar essa egregora limitante."
+    camille "Os iluministas tentaram categorizar a alma em caixas racionais. Eu me recuso a alimentar essa egrégora limitante."
     
-    mc "A egregora limitante do Professor Wendell vai te dar um zero se você não escrever sobre Kant."
+    mc "A egrégora limitante do Professor Wendell vai te dar um zero se você não escrever sobre Kant."
     
     narrator "Ela abriu os olhos lentamente. Havia frustração real sob a fachada zen."
     
@@ -44,6 +44,8 @@ label loop_foco_camille:
     
     scene bg jardim_campus with dissolve
     
+    play music "music/jardins.mp3" fadein 1.0
+    
     show camille gentle at center
     
     narrator "Eu a encontrei perto do lago, queimando a prova antiga com um isqueiro."
@@ -62,4 +64,4 @@ label loop_foco_camille:
     
     camille "Meu futuro nunca esteve tão claro. E você está nele."
     
-    call end_of_chapter_validation("capitulo11")
+    call end_of_chapter_validation("capitulo11") from _call_end_of_chapter_validation_1

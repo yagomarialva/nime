@@ -20,6 +20,8 @@ label capitulo4_quadra:
     
     scene bg quadra_volei with dissolve
     
+    play music "music/quadra_de_voley.mp3" fadein 1.0
+    
     show larissa voley at center
     
     narrator "Empurrei a cadeira até a quadra do campus. O cheiro de borracha e suor pairava no ar."

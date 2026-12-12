@@ -33,4 +33,4 @@ label loop_etiq_nicole:
     scene bg restaurante_chique with dissolve
     narrator "Eu paguei a conta (com todas as minhas economias do semestre). Quando saímos, ela me puxou pelo paletó e me deu um beijo com gosto de vinho caro. O melhor investimento da minha vida."
     
-    call end_of_chapter_validation("capitulo12")
+    call end_of_chapter_validation("capitulo12") from _call_end_of_chapter_validation_21

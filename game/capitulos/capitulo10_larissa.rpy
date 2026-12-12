@@ -61,6 +61,8 @@ label loop_memoria_larissa:
     
     scene bg ginasio with dissolve
     
+    play music "music/quadra_de_voley.mp3" fadein 1.0
+    
     show larissa happy at center
     
     larissa "EU PASSEI! EU PASSEI!"
@@ -79,4 +81,4 @@ label loop_memoria_larissa:
     
     larissa "Tá pago. E a gente ainda tem um encontro pra marcar."
     
-    call end_of_chapter_validation("capitulo11")
+    call end_of_chapter_validation("capitulo11") from _call_end_of_chapter_validation_13

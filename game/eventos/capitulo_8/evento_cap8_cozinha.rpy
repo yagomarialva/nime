@@ -1,5 +1,5 @@
 label evento_cap8_cozinha:
-    scene bg cozinha com dissolve
+    scene bg cozinha with dissolve
     
     narrator "A cozinha da casa parecia um campo de batalha, mas não pelas obras. Havia poeira branca voando por todo lado."
     

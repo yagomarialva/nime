@@ -5,7 +5,7 @@ label evento_cap7_larissa:
     
     show larissa bikini at center
     
-    narrator "Ela estava massageando o joelho cirúrgico. A água fria do mar deveria ajudar na inflamação, mas o olhar dela estava distante e pesado."
+    narrator "Ela estava massageando a cicatriz do joelho operado. A água fria do mar deveria ajudar na inflamação, mas o olhar dela estava distante e pesado."
     
     mc "Fisioterapia noturna?"
     

@@ -21,7 +21,7 @@ init python:
             if lang == "en":
                 renpy.change_language("english")
             else:
-                renpy.change_language("portuguese")
+                renpy.change_language(None)
             # Salva as preferências
             renpy.save_persistent()
     
@@ -53,13 +53,14 @@ init python:
                 if lang == "en":
                     renpy.change_language("english")
                 else:
-                    renpy.change_language("portuguese")
+                    renpy.change_language(None)
             else:
                 persistent.language = "en"
                 renpy.change_language("english")
         except:
-            # Se houver erro, apenas define o padrão
-            persistent.language = "pt"
+            # Se houver erro, apenas define o padrão em inglês
+            persistent.language = "en"
+            renpy.change_language("english")
     
     # Callback para inicializar o idioma após carregar um save
     def after_load():

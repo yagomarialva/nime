@@ -25,7 +25,7 @@ init python:
             store.player_inventory[item_id] = 0
         store.player_inventory[item_id] += amount
         item_name = game_items[item_id].name if item_id in game_items else item_id
-        renpy.notify(_(f"Recebeu {amount}x {item_name}"))
+        renpy.notify(_("Recebeu {amount}x {item_name}").format(amount=amount, item_name=item_name))
 
     def remove_item(item_id, amount=1):
         """Remove um item do inventário do jogador."""
@@ -44,12 +44,12 @@ init python:
                 success = update_player_stat(item.effect_stat, item.effect_amount)
                 if success:
                     remove_item(item_id, 1)
-                    renpy.notify(_(f"Usou {item.name}."))
+                    renpy.notify(_("Usou {item_name}.").format(item_name=item.name))
                 else:
                     renpy.notify(_("Status já está no máximo!"))
             elif item:
                 # Pode ser um presente, não consumível de stats
-                renpy.notify(_(f"{item.name} não pode ser usado assim."))
+                renpy.notify(_("{item_name} não pode ser usado assim.").format(item_name=item.name))
             return True
         return False
 

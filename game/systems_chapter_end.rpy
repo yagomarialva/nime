@@ -4,12 +4,12 @@ init python:
     # Função para pegar nomes traduzidos de atributos
     def get_stat_name_pt(stat):
         names = {
-            "energy": "Energia",
-            "money": "Dinheiro",
-            "intelligence": "Intelecto",
-            "charisma": "Carisma",
-            "fitness": "Físico",
-            "creativity": "Criatividade"
+            "energy": __("Energia"),
+            "money": __("Dinheiro"),
+            "intelligence": __("Intelecto"),
+            "charisma": __("Carisma"),
+            "fitness": __("Físico"),
+            "creativity": __("Criatividade")
         }
         return names.get(stat, stat.capitalize())
 
@@ -27,7 +27,7 @@ screen chapter_results(next_node_id):
             stats_to_check = {}
             char_to_check = None
             affinity_to_check = {}
-            node_name = "Conclusão"
+            node_name = __("Conclusão")
         else:
             stats_to_check = node.required_stats
             affinity_to_check = node.required_affinity
@@ -44,14 +44,14 @@ screen chapter_results(next_node_id):
             spacing 20
             xalign 0.5
             
-            text "Capítulo Concluído!" size 60 color "#ffaa00" bold True xalign 0.5
-            text "Calculando Progresso para: [node_name]" size 30 color "#cccccc" xalign 0.5
+            text _("Capítulo Concluído!") size 60 color "#ffaa00" bold True xalign 0.5
+            text (_("Calculando Progresso para: ") + "[node_name]") size 30 color "#cccccc" xalign 0.5
             
             null height 20
             
             # Barras de Atributos
             if stats_to_check:
-                text "Requisitos de Atributos (70% do Teto)" size 24 color "#ffffff" xalign 0.0
+                text _("Requisitos de Atributos (70% do Teto)") size 24 color "#ffffff" xalign 0.0
                 for stat, max_val in stats_to_check.items():
                     $ req_val = int(max_val * 0.70)
                     $ cur_val = store.player_stats.get(stat, 0)
@@ -70,12 +70,16 @@ screen chapter_results(next_node_id):
                         frame:
                             xsize 300
                             ysize 25
+                            padding (0, 0)
                             yalign 0.5
                             background Solid("#333333")
                             
                             frame:
                                 xsize int(300 * pct)
                                 ysize 25
+                                padding (0, 0)
+                                xpos 0
+                                ypos 0
                                 background Solid(color_bar)
                                 
                         text "[cur_val] / [req_val]" size 24 color color_bar xalign 1.0
@@ -83,7 +87,7 @@ screen chapter_results(next_node_id):
             # Barras de Afinidade (se houver)
             if affinity_to_check:
                 null height 10
-                text "Requisitos de Afinidade (70% do Teto)" size 24 color "#ffffff" xalign 0.0
+                text _("Requisitos de Afinidade (70% do Teto)") size 24 color "#ffffff" xalign 0.0
                 
                 for char, max_pts in affinity_to_check.items():
                     $ char_pts_req = int(max_pts * 0.70)
@@ -102,12 +106,16 @@ screen chapter_results(next_node_id):
                         frame:
                             xsize 300
                             ysize 25
+                            padding (0, 0)
                             yalign 0.5
                             background Solid("#333333")
                             
                             frame:
                                 xsize int(300 * pct_char)
                                 ysize 25
+                                padding (0, 0)
+                                xpos 0
+                                ypos 0
                                 background Solid(color_bar_char)
                                 
                         text "[cur_pts] / [char_pts_req]" size 24 color color_bar_char xalign 1.0
@@ -115,7 +123,7 @@ screen chapter_results(next_node_id):
             null height 30
             
             # Botão de Continuar
-            textbutton "Avançar" action Return(True) xalign 0.5 text_size 30 text_color "#ffffff" text_hover_color "#ffaa00"
+            textbutton _("Avançar") action Return(True) xalign 0.5 text_size 30 text_color "#ffffff" text_hover_color "#ffaa00"
 
 label end_of_chapter_validation(next_chapter_id):
     # Exibe a tela de resultados
@@ -146,11 +154,16 @@ label end_of_chapter_validation(next_chapter_id):
             $ persistent.unlocked_chapters.append(next_chapter_id)
             
         narrator "O [flowchart_system.nodes[next_chapter_id].name] foi desbloqueado."
-        jump expression next_chapter_id
+        $ _target_chapter_jump = next_chapter_id
+        if renpy.call_stack_depth() > 0:
+            $ renpy.pop_call()
+        jump expression _target_chapter_jump
     else:
         narrator "Você não atinge os requisitos mínimos para prosseguir para o próximo capítulo."
         narrator "[mensagem]"
         narrator "Retornando à Árvore de Seleção de Capítulos. Jogue capítulos anteriores novamente para acumular os atributos e pontos necessários!"
         
         # Volta para o Flowchart
+        if renpy.call_stack_depth() > 0:
+            $ renpy.pop_call()
         jump flowchart_demo

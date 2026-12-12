@@ -3,6 +3,14 @@
 # game/cenas/parque.rpy:5
 translate english park_8ad32046:
 
-    # p "Aqui no parque é tão tranquilo..."
-    p "Aqui no parque é tão tranquilo..."
+    # mc "Aqui no parque é tão tranquilo..."
+    mc "It's so peaceful here in the park..."
+
+# TODO: Translation updated at 2026-12-09 22:27
+
+# game/cenas/parque.rpy:5
+translate english park_b5f0d4fb:
+
+    # mc "Aqui no parque é tão tranquilo..."
+    mc "It's so peaceful here in the park..."
 

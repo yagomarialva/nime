@@ -6,7 +6,7 @@ label capitulo13_nicole:
         narrator "Quando tentei ajudá-la na rua, ela gritou histericamente que a culpa era minha por encobri-la. Os seguranças particulares da mãe dela chegaram logo em seguida e a jogaram num carro preto."
         narrator "Eu nunca mais vi a Nicole depois daquela noite de terror."
         scene black with fade
-        centered "{b}FIM DE JOGO - CAMINHO RUÍM (Nicole){/b}"
+        centered "{b}FIM DE JOGO - CAMINHO RUIM (Nicole){/b}"
         return
         
     elif status_nicole == "amizade":
@@ -18,7 +18,7 @@ label capitulo13_nicole:
         mc "Você mentiu de novo para ela..."
         nicole "Foi o que garantiu a minha herança."
         narrator "Ela não conseguia olhar nos meus olhos por pura vergonha de sua covardia. Continuamos colegas distantes, mas o romance e o respeito mútuo estavam arruinados."
-        call end_of_chapter_validation("capitulo14")
+        call end_of_chapter_validation("capitulo14") from _call_end_of_chapter_validation_40
         
     elif status_nicole == "romance":
         scene bg cafe with fade
@@ -35,4 +35,6 @@ label capitulo13_nicole:
         narrator "Era um pingente de prata simples. Nada comparado às joias que ela costumava usar, mas infinitamente mais valioso."
         nicole "Para lembrar de quem apostou em mim quando eu não valia um centavo."
         narrator "Nós dividimos um café barato e um beijo com sabor de liberdade total."
-        call end_of_chapter_validation("capitulo14")
+        call end_of_chapter_validation("capitulo14") from _call_end_of_chapter_validation_41
+    else:
+        call end_of_chapter_validation("capitulo14") from _call_end_of_chapter_validation_cap13_nicole_fallback

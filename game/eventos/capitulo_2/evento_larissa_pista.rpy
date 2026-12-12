@@ -1,5 +1,6 @@
 label evento_larissa_pista:
     scene bg quadra with dissolve
+    play music "music/quadra_de_voley.mp3" fadein 1.0
     
     narrator "O sol escaldante do meio-dia fritava o asfalto da pista de corrida da quadra da faculdade."
     narrator "Qualquer pessoa normal estaria almoçando, mas Larissa já estava na sua décima volta. O suor pingava do seu rosto, e o rabo de cavalo balançava como um pêndulo."
@@ -8,9 +9,9 @@ label evento_larissa_pista:
     
     mc "Você tem um reator nuclear escondido no lugar do coração, não é?"
     
-    larissa "Haha! Quase! Se eu parar de me mexer, o enferruja. Quer apostar uma corrida?!"
+    larissa "Haha! Quase! Se eu ficar parada, eu enferrujo. Quer apostar uma corrida?!"
     
-    narrator "O sorriso dela era gigantesco. Energético. Perfeito demais."
+    narrator "O sorriso dela era largo e imediato — quase ensaiado."
     
     menu:
         "Nem fodendo. Fica pra próxima.":

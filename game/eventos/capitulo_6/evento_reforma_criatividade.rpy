@@ -17,7 +17,7 @@ label evento_reforma_criatividade:
             if store.player_stats["money"] >= 100:
                 $ update_player_stat("money", -100)
                 mc "Eu não sei construir nada. Toma aqui, vou pagar aquele pedreiro da esquina pra prender as madeiras."
-                larissa "Isso quebra o espírito 'Do It Yourself', mas beleza."
+                larissa "Pô, isso meio que quebra a graça de fazer na raça, mas beleza."
                 narrator "O teto foi estabilizado, mas as finanças doerão."
                 $ add_affinity_points("larissa", 5)
             else:
@@ -35,7 +35,7 @@ label evento_reforma_criatividade:
                 $ add_affinity_points("larissa", 15)
                 $ add_affinity_points("huey", 15)
             else:
-                mc "Eu queria fazer uma amarração inteligente, mas minha cabeça tá um branco total. Não tenho a menor ideia de como ligar isso."
+                mc "Eu queria fazer uma amarração inteligente, mas minha cabeça deu um nó. Não faço ideia de como encaixar isso."
                 larissa "Sem problemas. Deixa que eu prego tudo."
                 
     hide huey

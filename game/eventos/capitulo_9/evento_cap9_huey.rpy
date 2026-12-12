@@ -9,16 +9,16 @@ label evento_cap9_huey:
     
     mc "Isso parece frágil."
     
-    huey "A fragilidade é apenas uma ilusão. Uma ponte de treliça distribui o peso igualmente pelos nós. Se a gravidade permitir, isso vai suportar até cinco quilos."
+    huey "A fragilidade é só aparência. Uma ponte de treliça distribui o peso igualmente pelos nós. Se a forma estiver em equilíbrio, isso vai suportar até cinco quilos."
     
-    mc "A arte da engenharia. Precisa de uma mão com a cola quente?"
+    mc "Pura arte e estrutura. Precisa de uma mão com a cola quente?"
     
-    huey "Sim. Mas a precisão requerida é de milímetros. A cola derrete em três segundos."
+    huey "Sim. Mas a precisão precisa ser de milímetros. A cola endurece em três segundos."
     
     menu:
         "Ficar apenas observando. (Poupar energia)":
-            mc "Minha precisão motora é de um elefante. Vou ficar de guarda pra ninguém chutar."
-            huey "Aceitável. A segurança do perímetro é crucial."
+            mc "Minha coordenação motora fina é a de um elefante. Vou ficar de guarda pra ninguém esbarrar."
+            huey "Faz sentido. Proteger a obra ao redor já ajuda muito."
             $ add_affinity_points("huey", 5)
             
         "Ajudar na ponte. (Gastar 15 Energia e 20 Inteligência)":
@@ -28,16 +28,16 @@ label evento_cap9_huey:
                 narrator "Sentei no chão ao lado dela, cruzando as pernas. Ela segurava as peças minúsculas enquanto eu aplicava gotas perfeitas de cola quente."
                 narrator "Trabalhamos em um silêncio sincronizado que só a Huey conseguia proporcionar."
                 narrator "Em um movimento, nossos ombros se tocaram. Ela não se afastou."
-                huey "A sua geometria motora é eficiente."
-                mc "Acho que a gente faz uma boa dupla de montagem."
-                huey "Estatísticas confirmam uma taxa de sucesso de 92%% quando operamos juntos."
+                huey "Você tem a mão firme... e um bom olho para proporção."
+                mc "Acho que a gente faz uma boa dupla."
+                huey "É raro encontrar alguém que entre no meu ritmo sem quebrar o silêncio."
                 narrator "Ela olhou pro lado, e eu vi o menor dos sorrisos no canto da boca dela."
-                mc "Os outros 8%% são falhas catastróficas?"
-                huey "Os outros 8%% são momentos em que o fator humano... causa variações não mapeadas no meu sistema."
+                mc "E quando eu quebro o silêncio?"
+                huey "Aí você vira o detalhe fora do esboço... que acaba deixando a composição melhor."
                 $ add_affinity_points("huey", 20)
             else:
                 mc "Eu não lembro nada de trigonometria, vou acabar torto."
-                huey "Reconhecer as próprias limitações é o primeiro passo da sabedoria matemática."
+                huey "Reconhecer os próprios limites também faz parte do processo criativo."
                 $ add_affinity_points("huey", 10)
                 
     hide huey

@@ -8,7 +8,7 @@ label capitulo9:
     
     narrator "A sala de estar tinha cheiro de tinta fresca. Camille meditava no tapete, Nicole lia uma revista de moda europeia, e Samantha destruía adolescentes num jogo de tiro online."
     
-    play sound "cellphone_vibrate.ogg"
+    # play sound "cellphone_vibrate.ogg"  # SFX ausente no repositório
     
     narrator "Meu celular vibrou no bolso."
     
@@ -24,23 +24,28 @@ label capitulo9:
     
     larissa "Trabalhar de graça?! Isso é exploração estudantil!"
     
-    show huey neutral at center
+    show huey neutral at pos_6_5
     
-    huey "Do ponto de vista contratual, é uma permuta justa. Materiais de construção por mão de obra em eventos universitários."
+    huey "Pensando bem, é uma troca justa. Materiais de reforma por uma ajudinha criativa no festival."
     
     mc "Pelo menos o Festival de Primavera é divertido. O que vocês querem fazer nas barracas?"
     
+    show nicole neutral at pos_6_1
     nicole "Eu vou organizar um desfile de moda customizada. Preciso de assistentes pra maquiagem e tecidos."
     
+    show samantha happy at pos_6_2
     samantha "Eu vou ligar uns monitores CRT velhos e fazer um campeonato de fliperama retrô."
     
+    show larissa happy at pos_6_3
     larissa "Torneio de Luta de Braço! Quem me derrotar ganha um algodão doce."
     
+    show camille gentle at pos_6_4
     camille "Uma tenda de Tarô místico. As energias da primavera são propícias para leituras de futuro."
     
+    show katia neutral at pos_6_6
     katia "O Grêmio me forçou a cuidar do Correio Elegante. Alguém me tira dessa tortura, por favor."
     
-    huey "Exposição de arte isométrica usando palitos de picolé."
+    huey "Escultura estrutural usando palitos de picolé."
     
     narrator "Seis barracas completamente diferentes."
     
@@ -48,7 +53,7 @@ label capitulo9:
     
     katia "Você vai ser o nosso assistente geral, óbvio. Ajuda quem precisar de ajuda."
     
-    narrator "O Festival começa amanhã. Eu tenho apenas alguns 'Tickets de Ação' por dia para dividir entre elas. É melhor eu escolher com sabedoria quem eu quero ajudar."
+    narrator "O Festival começa amanhã. Eu só vou conseguir dar conta de ajudar algumas delas por dia. Melhor escolher com cuidado onde colocar meu tempo."
     
     # Configuração do Loop do Festival
     $ dia_atual = 15
@@ -89,11 +94,13 @@ label loop_mapa_cap9:
     hide screen player_hud
     
     if evt_label:
-        call expression evt_label
+        call expression evt_label from _call_expression_8
         $ game_events.mark_completed(evt_label)
+    elif local_escolhido == "descansar":
+        narrator "Encontrei um banco mais tranquilo no campus para descansar um pouco antes de voltar ao festival."
     else:
         narrator "A barraca de [local_escolhido] está cheia de gente. Fiquei um tempo ajudando na organização geral do festival."
         $ update_player_stat("energy", -5)
         
-    call avancar_tempo(10)
+    call avancar_tempo(10) from _call_avancar_tempo_16
     jump loop_mapa_cap9

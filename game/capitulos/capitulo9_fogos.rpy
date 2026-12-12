@@ -29,7 +29,7 @@ label capitulo9_fogos_pre:
         jump rota_huey_fogos
 
 label rota_amizade_fogos:
-    narrator "Mandei mensagem no grupo da casa: 'Alguém afim de invadir o telhado da Adm pra ver os fogos?'"
+    narrator "Mandei mensagem no grupo da casa: 'Alguém a fim de invadir o telhado da Adm pra ver os fogos?'"
     narrator "Cinco minutos depois, eu tinha seis garotas fazendo barulho e subindo as escadas de incêndio."
     
     scene bg ceu_estrelado with fade
@@ -38,7 +38,7 @@ label rota_amizade_fogos:
     
     narrator "Os primeiros fogos estouraram."
     
-    play sound "fireworks.ogg"
+    # play sound "fireworks.ogg"  # SFX ausente no repositório
     
     narrator "O céu noturno se encheu de vermelho, azul e dourado. Olhei ao redor. Talvez eu não tenha escolhido uma única pessoa para focar meu coração hoje, mas ter essa família barulhenta do meu lado já era o melhor final possível para o festival."
     
@@ -58,9 +58,9 @@ label rota_larissa_fogos:
     
     mc "Você é a melhor, Larissa."
     
-    play sound "fireworks.ogg"
+    # play sound "fireworks.ogg"  # SFX ausente no repositório
     
-    narrator "Os fogos começaram. A luz colorida refletia nos olhos castanhos e no cabelo suado dela."
+    narrator "Os fogos começaram. A luz colorida refletia no rabo de cavalo loiro e nos olhos castanhos dela."
     
     larissa "Sabe... eu tô acostumada a carregar o peso do grupo todo. Sempre achei que romance me deixaria fraca."
     
@@ -75,7 +75,7 @@ label rota_larissa_fogos:
     jump fim_capitulo9
 
 label rota_camille_fogos:
-    narrator "Mandei mensagem pra Camille. 'As cartas prevêem a gente assistindo aos fogos juntos do telhado da Adm?'"
+    narrator "Mandei mensagem pra Camille. 'As cartas preveem a gente assistindo aos fogos juntos do telhado da Adm?'"
     narrator "Ela respondeu: 'A intuição confirmou. Subindo.'"
     
     scene bg ceu_estrelado with fade
@@ -84,7 +84,7 @@ label rota_camille_fogos:
     
     narrator "Ela apareceu silenciosamente na escada. O vento balançava o vestido esvoaçante dela."
     
-    play sound "fireworks.ogg"
+    # play sound "fireworks.ogg"  # SFX ausente no repositório
     
     narrator "As luzes coloridas pintaram o céu, mas Camille não olhou para cima. Ela estava olhando para mim."
     
@@ -114,7 +114,7 @@ label rota_samantha_fogos:
     
     samantha "Eu pausei o jogo. Sinta-se honrado."
     
-    play sound "fireworks.ogg"
+    # play sound "fireworks.ogg"  # SFX ausente no repositório
     
     narrator "Os fogos estouraram em luzes azuis e verdes."
     
@@ -146,7 +146,7 @@ label rota_katia_fogos:
     
     katia "Cadê a emergência? Eu tava no meio de um relatório pro Grêmio!"
     
-    play sound "fireworks.ogg"
+    # play sound "fireworks.ogg"  # SFX ausente no repositório
     
     narrator "O primeiro foguete estourou em um grande coração dourado no céu."
     
@@ -182,7 +182,7 @@ label rota_nicole_fogos:
     
     nicole "Nada mal para um camarote, assistente geral."
     
-    play sound "fireworks.ogg"
+    # play sound "fireworks.ogg"  # SFX ausente no repositório
     
     narrator "Os fogos começaram a iluminar o rosto perfeito dela. Ela estava maravilhosa."
     
@@ -201,36 +201,36 @@ label rota_nicole_fogos:
     jump fim_capitulo9
 
 label rota_huey_fogos:
-    narrator "Mandei mensagem pra Huey. 'A trigonometria dos fogos é melhor vista do telhado da Adm. Quer calcular a parábola comigo?'"
-    narrator "Ela respondeu: 'A altitude aumenta a precisão visual. Aceito.'"
+    narrator "Mandei mensagem pra Huey. 'A luz dos fogos do telhado da Adm vai parecer uma pintura viva. Quer ver comigo?'"
+    narrator "Ela respondeu: 'A perspectiva de lá de cima deve ser única. Já estou subindo.'"
     
     scene bg ceu_estrelado with fade
     
     show huey neutral at center
     
-    narrator "Ela chegou em silêncio e parou exatamente do meu lado."
+    narrator "Ela chegou em silêncio e parou exatamente do meu lado, os fios acobreados do cabelo balançando de leve na brisa noturna."
     
-    play sound "fireworks.ogg"
+    # play sound "fireworks.ogg"  # SFX ausente no repositório
     
     narrator "Explosões perfeitamente simétricas coloriram o céu noturno."
     
-    huey "Combustão controlada de nitrato de potássio, enxofre e carvão. Fascinante."
+    huey "Pinceladas de luz efêmera no escuro... É como se o céu virasse uma tela por três segundos."
     
-    mc "Eu prefiro focar nas cores, mas a química também é legal."
+    mc "E você já está tentando memorizar a paleta de cores, né?"
     
-    narrator "Huey virou o rosto para mim. Os olhos vermelhos dela refletiam o brilho dos fogos de forma hipnótica."
+    narrator "Huey virou o rosto para mim. Os olhos castanhos dela refletiam o brilho dos fogos de forma hipnótica."
     
-    huey "Sabe o que é mais fascinante que a combustão?"
+    huey "Na verdade... eu já encontrei o foco da minha composição."
     
-    mc "O quê?"
+    mc "Qual?"
     
-    huey "A variabilidade das minhas reações cardiovasculares quando você está próximo."
+    huey "Você. O jeito como o seu coração acelera quando a gente fica perto assim."
     
     narrator "Ela pegou a minha mão, com cuidado, e apertou de leve."
     
-    huey "Meu sistema operacional costumava rejeitar interações prolongadas. Com você, eu quero recalibrar meus protocolos. Definitivamente."
+    huey "Eu sempre preferi observar o mundo de fora, como quem olha uma tela pronta. Com você... eu quero fazer parte do quadro."
     
-    narrator "Eu sorri e apertei a mão dela de volta. A engenharia dos nossos sentimentos estava finalmente se encaixando."
+    narrator "Eu sorri e apertei a mão dela de volta. Nossos dedos entrelaçados diziam o que nenhuma tela conseguiria mostrar."
     
     jump fim_capitulo9
 

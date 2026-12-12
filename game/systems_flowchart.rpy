@@ -33,10 +33,16 @@ init python:
                 required_val = int(max_val * 0.70)
                 current_val = store.player_stats.get(stat, 0)
                 if current_val < required_val:
-                    # Mapeamento para PT-BR
-                    stat_names = {"energy": "Energia", "money": "Dinheiro", "fitness": "Físico", "intelligence": "Intelecto", "charisma": "Carisma", "creativity": "Criatividade"}
-                    stat_pt = stat_names.get(stat, stat.capitalize())
-                    failures.append(f"{stat_pt} ({current_val}/{required_val})")
+                    stat_names = {
+                        "energy": __("Energia"),
+                        "money": __("Dinheiro"),
+                        "fitness": __("Físico"),
+                        "intelligence": __("Intelecto"),
+                        "charisma": __("Carisma"),
+                        "creativity": __("Criatividade"),
+                    }
+                    stat_label = stat_names.get(stat, stat.capitalize())
+                    failures.append(f"{stat_label} ({current_val}/{required_val})")
                     
             # Checa Afinidade de Personagens
             if node.required_affinity:
@@ -44,10 +50,10 @@ init python:
                     required_val = int(max_pts * 0.70)
                     current_val = getattr(store, f"points_{char}", 0)
                     if current_val < required_val:
-                        failures.append(f"Afinidade com {char.capitalize()} ({current_val}/{required_val})")
+                        failures.append(__("Afinidade com ") + f"{char.capitalize()} ({current_val}/{required_val})")
                     
             if failures:
-                return False, "Requisitos Pendentes: " + " | ".join(failures)
+                return False, __("Requisitos Pendentes: ") + " | ".join(failures)
             return True, ""
 
     # Inicialização do gerenciador e cadastro dos capítulos
@@ -55,16 +61,16 @@ init python:
     
     # Exemplo de configuração de Chapters
     flowchart_system.add_node(ChapterNode("intro", "Prólogo", "A Chegada", required_stats={}))
-    flowchart_system.add_node(ChapterNode("capitulo1", "Capítulo 1", "A Casa da Rua Aurora", required_stats={"energy": 10}, required_affinity={"samantha": 10}))
-    flowchart_system.add_node(ChapterNode("capitulo2", "Capítulo 2", "A Terceira Vaga Remanescente", required_stats={"energy": 20}, required_affinity={"nicole": 10}))
-    flowchart_system.add_node(ChapterNode("capitulo3", "Capítulo 3", "A Crise da Conta de Luz", required_stats={"money": 50}, required_affinity={"camille": 15}))
-    flowchart_system.add_node(ChapterNode("capitulo4", "Capítulo 4", "Silêncio Fúnebre", required_stats={"charisma": 20}, required_affinity={"huey": 15}))
-    flowchart_system.add_node(ChapterNode("capitulo5", "Capítulo 5", "A Mãe da Nicole", required_stats={"intelligence": 40}, required_affinity={"nicole": 20, "samantha": 20}))
-    flowchart_system.add_node(ChapterNode("capitulo6", "Capítulo 6", "O Incêndio", required_stats={"fitness": 30}, required_affinity={"katia": 20}))
-    flowchart_system.add_node(ChapterNode("capitulo7", "Capítulo 7", "O Acampamento na Praia", required_stats={"creativity": 30}, required_affinity={"larissa": 25}))
-    flowchart_system.add_node(ChapterNode("capitulo8", "Capítulo 8", "O Retorno e a Reforma", required_stats={"energy": 80, "money": 100}, required_affinity={"samantha": 30, "nicole": 30}))
-    flowchart_system.add_node(ChapterNode("capitulo9", "Capítulo 9", "A Defesa da República", required_stats={"intelligence": 80, "charisma": 80}, required_affinity={"camille": 40, "katia": 40}))
-    flowchart_system.add_node(ChapterNode("capitulo10", "Capítulo 10", "Despedidas", required_stats={"fitness": 50}, required_affinity={"huey": 50, "larissa": 50}))
+    flowchart_system.add_node(ChapterNode("capitulo1", "Capítulo 1", "A Casa da Rua Aurora", required_stats={"energy": 10}, required_affinity={}))
+    flowchart_system.add_node(ChapterNode("capitulo2", "Capítulo 2", "A Terceira Vaga Remanescente", required_stats={"energy": 10}, required_affinity={"nicole": 5}))
+    flowchart_system.add_node(ChapterNode("capitulo3", "Capítulo 3", "A Crise da Conta de Luz", required_stats={"money": 20}, required_affinity={"larissa": 5, "samantha": 5}))
+    flowchart_system.add_node(ChapterNode("capitulo4", "Capítulo 4", "Silêncio Fúnebre", required_stats={"charisma": 10}, required_affinity={"camille": 10, "huey": 10}))
+    flowchart_system.add_node(ChapterNode("capitulo5", "Capítulo 5", "A Mãe da Nicole", required_stats={"intelligence": 15}, required_affinity={"nicole": 15, "samantha": 15}))
+    flowchart_system.add_node(ChapterNode("capitulo6", "Capítulo 6", "O Incêndio", required_stats={"fitness": 15}, required_affinity={"katia": 15}))
+    flowchart_system.add_node(ChapterNode("capitulo7", "Capítulo 7", "O Acampamento na Praia", required_stats={"creativity": 15}, required_affinity={"larissa": 15}))
+    flowchart_system.add_node(ChapterNode("capitulo8", "Capítulo 8", "O Retorno e a Reforma", required_stats={"energy": 20, "money": 40}, required_affinity={"samantha": 20, "nicole": 20}))
+    flowchart_system.add_node(ChapterNode("capitulo9", "Capítulo 9", "A Defesa da República", required_stats={"intelligence": 25, "charisma": 25}, required_affinity={"camille": 20, "katia": 20}))
+    flowchart_system.add_node(ChapterNode("capitulo10", "Capítulo 10", "Despedidas", required_stats={"fitness": 25}, required_affinity={"huey": 25, "larissa": 25}))
     flowchart_system.add_node(ChapterNode("capitulo11", "Capítulo 11", "Fim de Ano", required_stats={}, required_affinity={}))
     flowchart_system.add_node(ChapterNode("capitulo12", "Capítulo 12", "O Retorno", required_stats={}, required_affinity={}))
     flowchart_system.add_node(ChapterNode("capitulo13", "Capítulo 13", "Decisões", required_stats={}, required_affinity={}))

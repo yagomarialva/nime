@@ -36,7 +36,7 @@ label capitulo8_inspecao:
     
     narrator "Mas a Rua Aurora, 57 nunca esteve tão linda."
     
-    show professor_wendell neutral at center
+    show professor_wendell neutral at pos_6_3
     
     narrator "O Professor Wendell entrou pela porta da frente. Ele cheirou o ar, esperando mofo e fumaça."
     
@@ -46,8 +46,8 @@ label capitulo8_inspecao:
     
     narrator "Wendell andou pelo corredor, vistoriando tudo. O papel de parede velho havia sumido, substituído por paredes brancas lisas. O assoalho rangente tinha recebido óleo de peroba."
     
-    show katia neutral at left
-    show huey neutral at right
+    show katia neutral at pos_6_2
+    show huey neutral at pos_6_4
     
     professor_wendell "Os ângulos... as sombras... O defeito estrutural visual do corredor foi ocultado com gesso e ilusão de ótica?"
     
@@ -74,8 +74,8 @@ label capitulo8_inspecao:
         
         narrator "Nós dois tropeçamos. O pincel voou longe e bateu no rodapé que nós tínhamos acabado de envernizar."
         
-        show katia angry at left
-        show larissa sad at right
+        show katia angry at pos_6_2
+        show larissa sad at pos_6_5
         
         katia "Ficou louco?!"
         
@@ -91,7 +91,7 @@ label capitulo8_inspecao:
         
         professor_wendell "Pff... HAHAHAHAHA!"
         
-        narrator "O professor Wendell, o homem mais sério e burocrático do campus, teve uma crise de risos. Ele ria tanto que precisou se apoiar na parede limpa, enxugando uma lágrima."
+        narrator "O Professor Wendell — sempre tão sereno e elegante — teve uma crise de risos. Ele ria tanto que precisou se apoiar na parede limpa, enxugando uma lágrima."
         
         professor_wendell "Ai, meu Deus... Um ataque terrorista por causa de um formulário da prefeitura."
         
@@ -99,14 +99,14 @@ label capitulo8_inspecao:
         
         professor_wendell "Eu não ia cancelar o edital, seu moleque dramático! Eu ia marcar o X na caixa de 'Aprovação Estética Total'!"
         
-        professor_wendell "Eu sempre vi grupos neste Edital se destruírem na primeira briga por pratos sujos na pia. Vocês quase tiveram a casa inteira queimada... e a reconstruíram com as próprias mãos em uma semana."
+        professor_wendell "Eu sempre vi grupos neste Edital se destruírem na primeira briga por pratos sujos na pia. Vocês quase tiveram a casa inteira queimada... e a reconstruíram com as próprias mãos em poucos dias."
         
         professor_wendell "Isso vai além de estética. É a prova cabal de que a Rua Aurora, 57 pertence a vocês. O Edital está renovado para mais um semestre."
         
         narrator "O silêncio na sala foi absoluto por três segundos."
         
-        show nicole happy at left
-        show samantha happy at right
+        show nicole happy at pos_6_1
+        show samantha happy at pos_6_6
         
         nicole "NÓS CONSEGUIMOS!"
         

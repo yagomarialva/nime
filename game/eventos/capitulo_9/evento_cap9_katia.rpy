@@ -29,7 +29,7 @@ label evento_cap9_katia:
                 mc "Tudo em nome do amor. Aliás..."
                 narrator "Eu puxei um dos cartões em branco de cima da mesa e escrevi algo rápido."
                 mc "Eu tenho uma entrega pra Katia."
-                narrator "Ela pegou o cartão desconfiada. Leu: 'Seus olhos me dão mais medo que o Professor Wendell, mas eu não consigo parar de olhar'."
+                narrator "Ela pegou o cartão desconfiada. Leu: 'Você é mais assustadora que filme de terror cult, mas eu não consigo parar de olhar'."
                 show katia blush
                 katia "Seu idiota... isso foi péssimo."
                 mc "Eu sei, mas eu tentei."

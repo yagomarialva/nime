@@ -5,7 +5,7 @@ label creditos_finais:
     
     pause 2.0
     
-    centered "Obrigado por jogar {b}Tales of Home{/b}."
+    centered "Obrigado por jogar {b}NIME{/b}."
     
     centered "A sua vida na universidade terminou. Que comece a verdadeira."
     

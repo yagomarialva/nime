@@ -4,27 +4,27 @@ label capitulo2:
         
     scene bg sala_jantar with fade
     
-    narrator "Acendi a luz do celular, apontando para o canto escuro."
-    narrator "A garota cobriu o rosto com os braços, os cabelos longos e pretos caindo como uma cortina sobre os joelhos."
-    narrator "Ao lado dela, no chão, óculos de grau caídos perto de uma mochila de rodinhas abarrotada."
+    narrator "Acendi a lanterna do celular, apontando para o canto escuro."
+    narrator "A garota cobriu os olhos com o braço. Os fios ruivo-alaranjados e a franja bagunçada caíam sobre o rosto dela enquanto tentava se encolher atrás da mochila."
+    narrator "Ao lado dela, no chão, cacos de vidro brilhavam perto de uma torneira pingando."
     
-    mc "Calma, calma... Ninguém te achou. Você está na Rua Aurora, 57. É a casa do edital."
+    mc "Calma, calma... Eu moro aqui. Você está na Rua Aurora, 57, a casa do edital."
     
-    narrator "Ela espionou por entre os braços. Os olhos arregalados, a respiração curta."
+    narrator "Ela baixou o braço devagar, ainda tensa, tentando enxergar além da luz do celular."
     
     show samantha sad at center
     
-    samantha "M-meu stealth falhou... A porta de trás estava destrancada, eu só queria entrar sem ativar nenhum evento de diálogo..."
+    samantha "A porta dos fundos tava destrancada... Eu cheguei tarde do ônibus e só queria subir sem acordar ninguém. Aí eu esbarrei no copo..."
     
-    mc "Você é a terceira vaga remanescente? E tentou se mudar de madrugada como uma assaltante?"
+    mc "Você é uma das vagas remanescentes? E tentou se mudar no meio da madrugada?"
     
-    samantha "Nível baixo... minha defesa social é terrível. Eu tentei pegar um copo d'água, mas meu controle motor travou."
+    samantha "Minha bateria social já tava no zero depois da viagem... Só queria um copo d'água no escuro, mas minha mão tremeu."
     
     menu:
         "Isso é ridículo. Vai dormir.":
             $ points_samantha -= 5
-            mc "Olha, não tem monstros aqui. Pega seus óculos e vai dormir."
-            narrator "Ela rapidamente recolheu os óculos, murmurando um pedido de desculpas robótico, e subiu as escadas correndo."
+            mc "Olha, ninguém aqui morde. Deixa os cacos aí e vai descansar."
+            narrator "Ela assentiu rápido, murmurando um pedido de desculpas baixo, e subiu as escadas apressada."
             hide samantha
             
         "Ajudá-la a recolher os cacos (Gastar 10 Energia)":
@@ -32,15 +32,15 @@ label capitulo2:
                 $ update_player_stat("energy", -10)
                 $ points_samantha += 10
                 mc "Cuidado com a mão."
-                narrator "Abaixei-me e recolhi os óculos dela do chão antes que ela mesma se cortasse tentando pegá-los no escuro."
-                narrator "Eu os entreguei. Ela os colocou tremendo."
-                samantha "O-obrigada... Pelo suporte de cura..."
-                mc "Bem-vinda à casa. Eu limpo o vidro. Vá dormir."
-                narrator "Ela correu para o andar de cima como se a vida dependesse disso."
+                narrator "Abaixei-me e juntei os cacos maiores antes que ela tentasse pegar no escuro e se cortasse."
+                narrator "Empurrei tudo para um canto seguro com um pedaço de papelão."
+                samantha "O-obrigada... Por não surtar comigo."
+                mc "Bem-vinda à casa. Eu termino de varrer isso amanhã cedo. Pode subir."
+                narrator "Ela soltou um suspiro de alívio e subiu as escadas quase correndo."
                 hide samantha
             else:
-                mc "Eu queria te ajudar, mas nem eu tô conseguindo ficar acordado."
-                narrator "Ela apenas assentiu freneticamente, pegou os óculos e sumiu na escuridão do corredor."
+                mc "Eu queria te ajudar a limpar isso, mas mal tô conseguindo ficar de olhos abertos."
+                narrator "Ela apenas assentiu rápido, pegou a mochila e sumiu no corredor de cima."
                 hide samantha
     
     # === A MANHÃ SEGUINTE ===
@@ -48,11 +48,11 @@ label capitulo2:
     
     narrator "O resto da madrugada foi silencioso. Até que..."
     
-    play sound "blender_noise.ogg"
+    # play sound "blender_noise.ogg"  # SFX ausente no repositório
     
     narrator "BZZZZZZZZZZZZT!"
     
-    mc "Puta merda, estamos sendo atacados por abelhas gigantes?!"
+    mc "Que barulho é esse? Alguém tá serrando a parede?!"
     
     scene bg sala_jantar with dissolve
     
@@ -69,29 +69,29 @@ label capitulo2:
     
     show larissa happy at center
     
-    narrator "Uma garota loira incrivelmente atlética sorria enquanto segurava a tampa do liquidificador que parecia ter três hélices de trator."
+    narrator "Uma garota loira de postura atlética sorria enquanto segurava a tampa de um liquidificador potente."
     
-    larissa "Bom diiiia! Eu sou a Larissa, vaga número quatro! Alguém quer um shake de hipertrofia com beterraba? Eu já corri o campus inteiro e o sol nem nasceu direito!"
+    larissa "Bom dia! Eu sou a Larissa, a quinta moradora! Alguém quer vitamina de beterraba com banana? Já dei duas voltas no quarteirão e tô morrendo de fome!"
     
-    narrator "Nicole massageava as têmporas. Katia parecia prestes a cometer um crime violento."
+    narrator "Nicole massageava as têmporas. Katia parecia prestes a cometer um crime."
     
     mc "E de três pulamos para cinco."
     
-    larissa "Relaxem! Vamos ser uma equipe! Eu dou conta de motivar todos vocês, só preciso do meu shake primeiro!"
+    larissa "Relaxem, a gente vai se dar super bem! Só me deixem tomar meu café reforçado primeiro!"
     
     hide larissa
     
     # === LOOP DO MAPA CAP 2 ===
-    narrator "Foi uma manhã torturante. A dinâmica da casa tinha virado do avesso com a energia infinita de Larissa e a fobia da Samantha."
+    narrator "Antes mesmo das sete da manhã, a casa já parecia pequena demais para nós cinco."
     
     $ dia_atual = 2
     $ periodo_atual = 1
     
     $ game_events.events = {}
     
-    # Dia 1 (Cap 2)
-    $ game_events.add_event("quadra", "evento_larissa_pista", 1, [1, 2, 3])
-    $ game_events.add_event("sala", "evento_samantha_isolada", 1, [1, 2, 3])
+    # Dia 2 (Cap 2)
+    $ game_events.add_event("quadra", "evento_larissa_pista", 2, [1, 2, 3])
+    $ game_events.add_event("sala", "evento_samantha_isolada", 2, [1, 2, 3])
 
     # Dia 2 (Cap 2)
     # Por enquanto, eventos temporários (você pode criar outros eventos depois)

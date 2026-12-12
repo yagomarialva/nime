@@ -22,10 +22,8 @@ label capitulo5_momento_reflexao:
     # === REALIZAÇÃO EMOCIONAL (TÉCNICA NAKIGE) ===
     call emotional_moment("realization", None, "Consciência sobre a importância das conexões formadas") from _call_emotional_moment_cap5_nakige_1
     
-    narrator "Foi então que a realização me atingiu como uma onda:"
-    narrator "Eu não estava mais aprendendo apenas sobre arte ou comunicação na faculdade."
-    narrator "Estava aprendendo sobre conexão humana. Sobre como pessoas diferentes podem se completar."
-    narrator "Sobre como o amor - em todas as suas formas - pode surgir nos momentos mais inesperados."
+    narrator "Guardei o celular, ouvindo o vento bater na janela do corredor."
+    narrator "Eu não estava mais tentando apenas sobreviver ao semestre. Sem perceber, aquelas seis pessoas tinham virado o meu ponto de apoio."
     
     # Batida na porta - momento de vulnerabilidade compartilhada
     # play sound "knock.ogg"  # Arquivo de som opcional
@@ -62,7 +60,7 @@ label capitulo5_momento_reflexao:
 label momento_camille_vulnerabilidade:
     show camille sad at center
     camille "Posso entrar? Eu... senti que você estava pensando em algo importante."
-    "[nome]" "Como você sempre sabe essas coisas?"
+    mc "Como você sempre sabe essas coisas?"
     
     call emotional_moment("vulnerability", "camille", "Camille compartilha seus medos sobre ser aceita") from _call_emotional_moment_cap5_nakige_2
     
@@ -88,7 +86,7 @@ label momento_camille_vulnerabilidade:
     
     $ add_shared_memory("midnight_vulnerability", ["camille"], "A noite em que compartilhamos nossas vulnerabilidades mais profundas")
     
-    jump momento_final_nakige
+    jump momento_final_nakige_dialogo
 
 label momento_samantha_vulnerabilidade:
     show samantha sad at center
@@ -96,11 +94,11 @@ label momento_samantha_vulnerabilidade:
     
     call emotional_moment("vulnerability", "samantha", "Samantha revela pressões sobre suas ambições") from _call_emotional_moment_cap5_nakige_3
     
-    samantha "Sabe... às vezes me pergunto se eu não estou tentando demais ser a garota animada o tempo todo."
-    samantha "Como se fosse minha obrigação sempre levantar o astral de todo mundo..."
-    samantha "Mas e quando eu precisar de alguém? Quem vai levantar o MEU astral?"
+    samantha "Sabe... às vezes cansa tentar ser sempre a pessoa leve que faz piada pra quebrar o gelo."
+    samantha "Como se eu só soubesse lidar com as coisas quando tudo parece um jogo..."
+    samantha "Mas quando o peso bate de verdade, eu não sei quem chamar."
     
-    narrator "Era a primeira vez que via Samantha tão vulnerável. Meu coração se partiu um pouco."
+    narrator "Ela encarou as próprias mãos, sem o sorriso rápido de sempre."
     
     menu:
         "Assegurar que ela pode contar comigo sempre":
@@ -112,42 +110,99 @@ label momento_samantha_vulnerabilidade:
             $ feedback = add_affinity_points("samantha", 12, "Reconhecimento de sua autenticidade")
             samantha "Você realmente me vê, não é? A pessoa real por trás da máscara alegre."
     
-    jump momento_final_nakige
+    jump momento_final_nakige_dialogo
+
+label momento_nicole_vulnerabilidade:
+    show nicole sad at center
+    nicole "Desculpa o horário... Eu só não conseguia parar de olhar para o teto pensando em tudo que ainda pode dar errado."
+    mc "Você não precisa carregar a casa inteira nas costas sozinha, Nicole."
+    call emotional_moment("vulnerability", "nicole", "Nicole admite o medo de falhar sem a rede de segurança da família") from _call_emotional_moment_cap5_nakige_nicole
+    nicole "A vida inteira me disseram que, se eu não fosse perfeita, eu não servia pra nada. Aqui... eu erro, grito, e vocês continuam aqui."
+    menu:
+        "Segurar a mão dela e lembrar que ela já provou seu valor":
+            $ feedback = add_affinity_points("nicole", 15, "Apoio incondicional")
+            $ growth = trigger_character_growth("nicole", "confidence")
+            nicole "Obrigada... por ficar."
+        "Dizer que todos na casa estão aprendendo juntos":
+            $ feedback = add_affinity_points("nicole", 12, "Empatia mútua")
+            nicole "É estranho... mas acho que pela primeira vez eu gosto de não ter controle de tudo."
+    jump momento_final_nakige_dialogo
+
+label momento_katia_vulnerabilidade:
+    show katia sad at center
+    katia "Não olha assim. Só vim ver se você também não tá conseguindo dormir."
+    mc "Insônia?"
+    call emotional_moment("vulnerability", "katia", "Katia baixa a guarda sobre o medo de se apegar") from _call_emotional_moment_cap5_nakige_katia
+    katia "Eu passo a vida mantendo distância pra não me machucar quando todo mundo vai embora. E aí vocês invadem meu espaço e fazem eu me importar."
+    menu:
+        "Garantir que ela não vai precisar enfrentar isso sozinha":
+            $ feedback = add_affinity_points("katia", 15, "Confiança genuína")
+            $ growth = trigger_character_growth("katia", "wisdom")
+            katia "...Se você quebrar essa promessa, eu juro que filmo sua derrota."
+        "Rir baixo e dizer que o sentimento é mútuo":
+            $ feedback = add_affinity_points("katia", 12, "Cumplicidade")
+            katia "É. Que droga, né?"
+    jump momento_final_nakige_dialogo
+
+label momento_huey_vulnerabilidade:
+    show huey sad at center
+    huey "Posso ficar aqui um pouco? O silêncio do meu quarto tava alto demais hoje."
+    mc "Claro. Entra."
+    call emotional_moment("vulnerability", "huey", "Huey fala sobre o medo de não ser compreendida") from _call_emotional_moment_cap5_nakige_huey
+    huey "Eu sempre achei que tinha nascido no lugar errado, falando uma língua que ninguém entendia. Mas vocês olharam pro meu caos e pintaram junto."
+    menu:
+        "Dizer que a sensibilidade dela deu vida à casa":
+            $ feedback = add_affinity_points("huey", 15, "Aceitação artística e emocional")
+            $ growth = trigger_character_growth("huey", "confidence")
+            huey "Vocês são as minhas cores favoritas agora."
+        "Ficar em silêncio confortável ao lado dela":
+            $ feedback = add_affinity_points("huey", 12, "Presença acolhedora")
+            huey "Obrigada por não precisar de muitas palavras."
+    jump momento_final_nakige_dialogo
+
+label momento_larissa_vulnerabilidade:
+    show larissa sad at center
+    larissa "Ei... tá acordado? Meu joelho tá doendo um pouco e eu comecei a pensar demais."
+    mc "Senta aqui. Quer conversar?"
+    call emotional_moment("vulnerability", "larissa", "Larissa aceita que seu valor vai além das quadras") from _call_emotional_moment_cap5_nakige_larissa
+    larissa "Eu passei anos achando que só importava quando tava correndo na frente de todo mundo. Agora que eu desacelerei... eu ainda sou eu, né?"
+    menu:
+        "Afirmar que ela é muito mais do que qualquer medalha":
+            $ feedback = add_affinity_points("larissa", 15, "Reconstrução de identidade")
+            $ growth = trigger_character_growth("larissa", "wisdom")
+            larissa "Valeu... eu precisava ouvir isso de você."
+        "Lembrar do quanto ela motivou a casa inteira":
+            $ feedback = add_affinity_points("larissa", 12, "Reconhecimento genuíno")
+            larissa "Acho que eu só mudei de quadra, então."
+    jump momento_final_nakige_dialogo
 
 # === MOMENTO FINAL NAKIGE - CLÍMAX EMOCIONAL ===
 label momento_final_nakige:
     scene bg casa_noite with fade
     
     # Todas as garotas se reúnem espontaneamente
-    show nicole neutral at center
-    show katia neutral at left
-    show samantha happy at right
+    show nicole neutral at pos_6_1
+    show katia neutral at pos_6_2
+    show samantha happy at pos_6_3
+    show larissa neutral at pos_6_4
+    show huey neutral at pos_6_5
+    show camille gentle at pos_6_6
     
-    hide nicole
-    hide katia
-    hide samantha
-    
-    show larissa neutral at center
-    show huey neutral at left
-    show camille gentle at right
-    
-    narrator "Como se fosse por magia, todas as garotas apareceram na sala comum."
-    narrator "Nenhuma palavra foi dita, mas todas sabíamos que algo especial estava acontecendo."
-    
-    nicole "Engraçado... nenhuma de nós conseguiu dormir hoje."
-    katia "Talvez seja porque todos sentimos que algo está mudando."
-    larissa "Esta casa... vocês... mudaram tudo para mim."
-    huey "Eu nunca me senti tão... compreendida antes."
-    samantha "É como se tivéssemos encontrado nossa verdadeira família."
-    camille "As energias aqui... elas estão dizendo que este momento é sagrado."
+    narrator "Bastou o estalo baixo da chaleira na cozinha para que, uma a uma, todas aparecessem na sala comum."
+    narrator "Nenhuma palavra foi dita, mas todos sabíamos que algo especial estava acontecendo."
+
+label momento_final_nakige_dialogo:
+    nicole "Estatística improvável... nenhuma de nós conseguiu dormir no horário previsto hoje."
+    katia "Corta o relatório, Nicole. Todo mundo aqui sentiu que o roteiro desta casa mudou hoje."
+    larissa "É estranho... mas pela primeira vez, eu não sinto que tô correndo sozinha na pista."
+    huey "As cores desta sala estão diferentes esta noite. Como se ninguém mais estivesse escondendo nada."
+    samantha "Status da party atualizado: acho que a gente acabou de desbloquear o modo família."
+    camille "A casa inteira está respirando em paz agora. Como se finalmente tivéssemos chegado ao nosso lugar."
     
     # === CRESCIMENTO COLETIVO (MOMENTO MAIS PODEROSO) ===
     call emotional_moment("realization", None, "Reconhecimento mútuo do amor familiar que foi construído") from _call_emotional_moment_cap5_nakige_4
     
-    narrator "O silêncio que se seguiu foi quebrado apenas pelos soluços contidos."
-    narrator "Não eram lágrimas de tristeza - eram lágrimas de gratidão pura."
-    narrator "Gratidão por termos encontrado uns aos outros."
-    narrator "Gratidão por este momento perfeito que jamais seria esquecido."
+    narrator "O silêncio que se seguiu foi quebrado apenas por alguns soluços baixos — não de tristeza, mas de alívio."
     
     # Todas crescem como pessoas
     $ trigger_character_growth("nicole", "wisdom")
@@ -170,9 +225,7 @@ label momento_final_nakige:
     pause 4.0
     hide screen emotional_moment_notification
     
-    narrator "Naquela noite, todos dormimos na sala, espalhados em sofás e almofadas."
-    narrator "Porque ninguém queria quebrar a magia daquele momento."
-    narrator "Porque havíamos descoberto que 'lar' não é um lugar - são as pessoas que escolhemos amar."
+    narrator "Naquela noite, ninguém voltou para o próprio quarto. Dormimos espalhados pelos sofás e almofadas da sala, como quem não quer deixar a noite acabar."
     
     scene black with fade
     centered "{color=#FFD700}Este momento ficará para sempre gravado em seus corações...{/color}"
@@ -200,4 +253,4 @@ label momento_coletivo_vulnerabilidade:
     $ add_affinity_points("huey", 5, "Momento de conexão coletiva")
     $ add_affinity_points("camille", 5, "Momento de conexão coletiva")
     
-    jump momento_final_nakige
+    jump momento_final_nakige_dialogo

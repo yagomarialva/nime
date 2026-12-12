@@ -3,7 +3,7 @@ label capitulo11_harem:
     
     narrator "A Rua Aurora estava decorada com luzes pisca-pisca de qualidade duvidosa e uma árvore de Natal torta montada pela Samantha."
     
-    narrator "A mesa estava cheia. Katia comprou rabanadas, Camille fez um ponche 'energizante', Larissa trouxe panetones, Nicole exigiu taças de cristal, e Huey calculou as fatias perfeitamente iguais do peru."
+    narrator "A mesa estava cheia. Katia comprou rabanadas, Camille fez um ponche 'energizante', Larissa trouxe panetones, Nicole exigiu taças de cristal, e Huey decorou toda a mesa com arranjos e cartões pintados à mão."
     
     show katia happy at left
     show nicole neutral at right
@@ -15,7 +15,7 @@ label capitulo11_harem:
     hide nicole
     
     narrator "O problema: eu comprei presentes para todas as seis garotas, mas guardei todos em caixas iguais. Agora eu não sabia qual era qual."
-    mc "Okay, foco. Eu sei o que cada uma quer."
+    mc "Certo, foco. Eu sei o que cada uma quer."
     
     $ init_secret_santa()
 label loop_santa_harem:
@@ -31,11 +31,11 @@ label loop_santa_harem:
     
     narrator "Mais tarde, quando a ceia acabou e algumas já estavam roncando no sofá da sala devido ao ponche da Camille..."
     
-    narrator "Eu fui até a varanda pegar um ar frio."
+    narrator "Eu fui até a varanda pegar um ar fresco."
     
     narrator "Uma por uma, em momentos diferentes, elas vieram até a varanda para agradecer. Um beijo roubado debaixo do visco improvisado da porta."
     
     scene bg casa_natal with dissolve
-    narrator "Seis beijos. Seis segredos sob o céu de inverno. Eu não sabia como iria sobreviver ao próximo semestre, mas ali, no Natal, eu era o cara mais sortudo do mundo."
+    narrator "Seis beijos. Seis segredos sob o céu estrelado de dezembro. Eu não sabia como iria sobreviver ao próximo semestre, mas ali, no Natal, eu era o cara mais sortudo do mundo."
     
-    call end_of_chapter_validation("capitulo12")
+    call end_of_chapter_validation("capitulo12") from _call_end_of_chapter_validation_17

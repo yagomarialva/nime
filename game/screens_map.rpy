@@ -207,7 +207,7 @@ screen mapa_modal():
                         bold True
                         kerning 2
                     python:
-                        _hud_tempo = _("Dia ") + str(dia_atual) + " — " + get_nome_periodo(periodo_atual)
+                        _hud_tempo = __("Dia ") + str(dia_atual) + " — " + get_nome_periodo(periodo_atual)
                     text _hud_tempo:
                         size 16
                         color "#66c1e0"
@@ -221,38 +221,52 @@ screen mapa_modal():
                 
                 # Se estamos na praia (capitulo 7), bloqueia campus e casa
                 if store.dia_atual < 7 or store.dia_atual >= 10:
-                    textbutton "Campus":
+                    textbutton _("Campus"):
                         action SetScreenVariable("tab_atual", "campus")
                         text_size 24
                         text_color ("#ffffff" if tab_atual == "campus" else "#8899aa")
                         text_bold True
                         text_hover_color "#ffcc00"
                         
-                    textbutton "Casa":
+                    textbutton _("Casa"):
                         action SetScreenVariable("tab_atual", "casa")
                         text_size 24
                         text_color ("#ffffff" if tab_atual == "casa" else "#8899aa")
                         text_bold True
                         text_hover_color "#ffcc00"
                 else:
-                    textbutton "Campus (Bloqueado)":
+                    textbutton _("Campus (Bloqueado)"):
                         action Notify(_("Estamos a 4 horas de viagem do campus. Impossível ir agora."))
                         text_size 24
                         text_color "#555555"
                         text_bold True
                         
-                    textbutton "Casa (Bloqueado)":
+                    textbutton _("Casa (Bloqueado)"):
                         action Notify(_("A casa está em quarentena pela prefeitura. Não podemos voltar."))
                         text_size 24
                         text_color "#555555"
                         text_bold True
 
-                    textbutton "Praia":
+                    textbutton _("Praia"):
                         action SetScreenVariable("tab_atual", "praia")
                         text_size 24
                         text_color ("#ffffff" if tab_atual == "praia" else "#8899aa")
                         text_bold True
                         text_hover_color "#ffcc00"
+
+            # Botão explícito para descansar quando estiver sem energia (evita soft-lock)
+            if store.player_stats["energy"] < 10:
+                textbutton _("Descansar / Avançar Período"):
+                    xalign 0.88
+                    yalign 0.5
+                    padding (14, 6, 14, 6)
+                    background Solid("#0f3460")
+                    hover_background Solid("#1a4a7a")
+                    text_size 18
+                    text_color "#ffcc00"
+                    text_hover_color "#ffffff"
+                    text_bold True
+                    action Return("descansar")
 
             # Botão fechar (X) no canto superior direito
             textbutton "✕":
@@ -298,10 +312,9 @@ screen mapa_modal():
                         padding (10, 10, 10, 14)
                         background Solid("#0f3460")
                         hover_background Solid("#1a4a7a")
-                        # Ação: Se tiver energia >= 10, deduz energia (ou não, quem gerencia pode ser o script de destino)
-                        # Mas vamos checar pra não deixar viajar com pouca energia.
+                        # Ação: Se tiver energia >= 10 (ou for o quarto para descansar), permite viajar.
                         action If(
-                            store.player_stats["energy"] >= 10,
+                            store.player_stats["energy"] >= 10 or local["id"] == "quarto",
                             true=Return(local["id"]),
                             false=Notify(_("Você está cansado demais. Energia insuficiente! (-10 necessários)"))
                         )

@@ -1,10 +1,10 @@
-# === FUNDOS TEMPORÁRIOS DA PRAIA ===
+# === FUNDOS DA PRAIA ===
 init:
-    image bg ceu_azul = Solid("#87CEFA")
-    image bg praia_areia = Solid("#F4A460")
-    image bg praia_mar = Solid("#00CED1")
-    image bg praia_cabana = Solid("#D2B48C")
-    image bg praia_quiosque = Solid("#FFD700")
+    image bg ceu_azul = "images/cenarios/praia_chegada.png"
+    image bg praia_areia = "images/cenarios/Praia.png"
+    image bg praia_mar = "images/cenarios/praia_amanhecer.png"
+    image bg praia_cabana = "images/cenarios/varanda.png"
+    image bg praia_quiosque = "images/cenarios/praia_chegada.png"
 
 label capitulo7:
     if "capitulo7" not in persistent.unlocked_chapters:
@@ -12,12 +12,12 @@ label capitulo7:
         
     scene black with fade
     
-    narrator "A equipe de fumigação da prefeitura chegou cedo. Tivemos que pegar o que restou de nossas coisas limpas e jogar no bagageiro de uma van caindo aos pedaços."
+    narrator "Com o prazo da inspeção ganho, a equipe de fumigação da prefeitura chegou cedo para descontaminar o andar de baixo. Tivemos que pegar o que restou de nossas coisas limpas e jogar no bagageiro de uma van emprestada que rangia a cada curva."
     narrator "Quatro horas de viagem pelo litoral sul depois..."
     
     scene bg ceu_azul with fade
     
-    narrator "O cheiro de maresia substituiu o de borracha queimada. A 'casa caindo aos pedaços' da tia da Larissa era uma cabana de madeira simples, mas ficava literalmente com o pé na areia."
+    narrator "O cheiro de maresia substituiu o de borracha queimada. A 'cabana modesta' que a tia da Larissa nos emprestou era simples, de madeira gasta pelo sal, mas ficava literalmente com o pé na areia."
     
     show huey bikini at center
     

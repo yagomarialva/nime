@@ -155,6 +155,7 @@ label minigame_cinema:
 
 label minigame_quadra:
     scene expression "images/cenarios/QUADRA.png" with dissolve
+    play music "music/quadra_de_voley.mp3" fadein 1.0
     
     menu:
         "As bolas do último jogo ficaram espalhadas pela quadra toda. Organizar isso pode render um trocado."
@@ -182,17 +183,15 @@ label minigame_quadra:
             
     return
 
-    return
-
 # ==============================================================================
 # MINIGAMES DE EVENTOS EXTRAS
 # ==============================================================================
 
-screen minigame_hidden_object(time_limit=3.0, bg_image="images/cenarios/sala_arte.png"):
+screen minigame_hidden_object(time_limit=6.0, bg_image="images/cenarios/sala_arte.png"):
     default items = ["🖌️", "🎨", "🖼️", "🗿", "🏺", "🎭"]
     default target_item = renpy.random.choice(items)
     default positions = [(renpy.random.randint(100, 1100), renpy.random.randint(200, 600)) for i in range(15)]
-    default grid_items = [renpy.random.choice(items) for i in range(15)]
+    default grid_items = [target_item] + [renpy.random.choice(items) for i in range(14)]
     default time_left = time_limit
     
     add bg_image
@@ -203,9 +202,6 @@ screen minigame_hidden_object(time_limit=3.0, bg_image="images/cenarios/sala_art
         
     text _("Tempo: [time_left:.1f]s"):
         xalign 0.5 yalign 0.15 size 40 color "#ff4444" outlines [(2, "#000")]
-        
-    # Inject target item to ensure it exists
-    $ if target_item not in grid_items: grid_items[0] = target_item
     
     timer 0.1 action If(time_left > 0.1, true=SetScreenVariable("time_left", time_left - 0.1), false=Return(False)) repeat True
     
@@ -227,7 +223,7 @@ label minigame_galeria:
                 $ rounds = 5
                 $ won = True
                 while rounds > 0:
-                    call screen minigame_hidden_object(3.0, "images/cenarios/sala_arte.png")
+                    call screen minigame_hidden_object(6.0, "images/cenarios/sala_arte.png")
                     if not _return:
                         $ won = False
                         $ rounds = 0

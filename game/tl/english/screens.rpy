@@ -338,3 +338,23 @@ translate english strings:
     old "Menu"
     new "Menu"
 
+# TODO: Translation updated at 2026-12-08 00:32
+
+translate english strings:
+
+    # game/screens.rpy:261
+    old "Celular"
+    new "Phone"
+
+    # game/screens.rpy:262
+    old "Status"
+    new "Status"
+
+    # game/screens.rpy:263
+    old "Flowchart"
+    new "Flowchart"
+
+    # game/screens.rpy:264
+    old "Hacker"
+    new "Hacker"
+

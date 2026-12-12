@@ -11,7 +11,7 @@ label evento_cap7_samantha:
     
     samantha "Muito brilho, muito áudio sobreposto... Muitos NPCs que não seguem scripts lógicos..."
     
-    narrator "A agorafobia dela tinha engolido suas defesas sociais. Sem o 'Bunker' (quarto escuro) e o PC, a realidade crua da praia era insuportável."
+    narrator "Sem as paredes conhecidas do quarto e a tela do PC para filtrar o mundo, o horizonte aberto da praia parecia engolir ela viva."
     
     menu:
         "Tenta fechar os olhos. (Poupar energia)":
@@ -28,7 +28,7 @@ label evento_cap7_samantha:
                 mc "Diminui o 'Draw Distance'. Foca ali naquelas três luzes brilhantes no oceano. São barcos de pesca."
                 narrator "Ela piscou, tentando fixar o olhar nas luzes."
                 mc "Reduz a barra de áudio master na sua mente. Isola os canais. O barulho de fundo é ruído branco, como uma fan de computador velha. Ouve só as três luzes."
-                narrator "A respiração dela foi se acalmando, espelhando os conceitos de hardware que ela dominava e traduzindo para a vida real."
+                narrator "A respiração dela foi desacelerando aos poucos, acompanhando o ritmo das luzes distantes sobre a água."
                 samantha "Reduzindo Draw Distance... Reduzindo texturas volumétricas..."
                 narrator "Os ombros dela caíram. A crise de pânico recuou."
                 samantha "Obrigada por instalar o patch de otimização no meu cérebro, admin."

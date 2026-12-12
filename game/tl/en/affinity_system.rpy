@@ -3,16 +3,16 @@
 
 # Affinity Point Messages
 translate english affinity_increased:
-    "Affinity with {character} increased by {points} points!"
+    "Affinity with [character] increased by [points] points!"
 
 translate english affinity_decreased:
-    "Affinity with {character} decreased by {points} points!"
+    "Affinity with [character] decreased by [points] points!"
 
 translate english relationship_improved:
-    "Relationship with {character} improved!"
+    "Relationship with [character] improved!"
 
 translate english relationship_deteriorated:
-    "Relationship with {character} deteriorated!"
+    "Relationship with [character] deteriorated!"
 
 # Relationship Level Names
 translate english stranger:
@@ -32,26 +32,26 @@ translate english romantic:
 
 # Emotional Moments
 translate english emotional_moment:
-    "Emotional Moment: {moment_name}"
+    "Emotional Moment: [moment_name]"
 
 translate english moment_remembered:
     "This moment will be remembered forever..."
 
 translate english bond_deepened:
-    "Your bond with {character} has deepened!"
+    "Your bond with [character] has deepened!"
 
 # Chapter Progression
 translate english chapter_complete:
-    "Chapter {chapter} Complete!"
+    "Chapter [chapter] Complete!"
 
 translate english total_affinity_points:
-    "Total Affinity Points: {total_points}"
+    "Total Affinity Points: [total_points]"
 
 translate english points_required:
-    "Points Required for Next Chapter: {required_points}"
+    "Points Required for Next Chapter: [required_points]"
 
 translate english need_more_points:
-    "You need {missing_points} more points to continue!"
+    "You need [missing_points] more points to continue!"
 
 translate english congratulations:
     "Congratulations! You can now proceed to the next chapter!"
@@ -77,10 +77,10 @@ translate english huey_name:
 
 # Memory System
 translate english new_memory_unlocked:
-    "New Memory Unlocked: {memory_name}"
+    "New Memory Unlocked: [memory_name]"
 
 translate english shared_memory:
-    "Shared Memory: {memory_description}"
+    "Shared Memory: [memory_description]"
 
 translate english memory_strengthen:
     "This memory will strengthen your bond!"

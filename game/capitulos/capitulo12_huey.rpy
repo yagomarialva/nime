@@ -46,8 +46,8 @@ label capitulo12_huey:
             
             show huey angry
             huey "..."
-            narrator "Ela não gritou. Ela simplesmente pegou a carta, a tela colorida, e jogou tudo no lixo, incluindo o pincel que eu tinha te dado."
+            narrator "Ela não gritou. Ela simplesmente pegou a carta, a tela colorida, e jogou tudo no lixo, incluindo o pincel que eu tinha dado a ela."
             huey "A magia não existe. E você acabou de provar isso. Saia do meu ateliê."
             
     scene black with fade
-    call end_of_chapter_validation("capitulo13")
+    call end_of_chapter_validation("capitulo13") from _call_end_of_chapter_validation_25

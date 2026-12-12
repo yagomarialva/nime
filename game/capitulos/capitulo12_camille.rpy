@@ -48,4 +48,4 @@ label capitulo12_camille:
             camille "Sai. Não toque nas minhas caixas. Não toque em mim."
             
     scene black with fade
-    call end_of_chapter_validation("capitulo13")
+    call end_of_chapter_validation("capitulo13") from _call_end_of_chapter_validation_23

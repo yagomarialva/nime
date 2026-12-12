@@ -62,7 +62,10 @@ label chapter_transition(target_node_id):
         # Marca como jogado para a barra de progresso encher
         $ played_chapters.add(target_node_id)
         # Pula para o label correspondente ao id do nó
-        jump expression target_node_id
+        $ _target_node_jump = target_node_id
+        if renpy.call_stack_depth() > 0:
+            $ renpy.pop_call()
+        jump expression _target_node_jump
 
     # --- TRAVA SEQUENCIAL ---
     # Verifica se o jogador está tentando pular capítulos.
@@ -96,7 +99,10 @@ label chapter_transition(target_node_id):
         # Marca como jogado para a barra de progresso encher
         $ played_chapters.add(target_node_id)
         # Pula para o label
-        jump expression target_node_id
+        $ _target_node_jump = target_node_id
+        if renpy.call_stack_depth() > 0:
+            $ renpy.pop_call()
+        jump expression _target_node_jump
     else:
         # Falhou na checagem de 70%
         narrator "Validação Falhou! Você não está pronto para essa fase."

@@ -1,4 +1,5 @@
 init python:
+    import math
     import random
 
     # 1. Larissa: Minijogo de Equilíbrio no Gelo
@@ -120,6 +121,12 @@ init python:
             store.orbit_aligned = True
             return True
         return False
+
+    def try_align_orbits():
+        if check_orbit_align():
+            renpy.end_interaction("win")
+        else:
+            renpy.end_interaction("lose")
 
     # 7. Harem: Amigo Oculto
     def init_secret_santa():
@@ -335,17 +342,16 @@ screen minigame_orbits():
                 xysize (20, 20)
                 background Solid("#00ff00")
                 yalign 0.5 xanchor 0.5
-                # Simple linear representation for engine constraints
-                xpos (store.orbit1_ang / 360.0)
+                xpos (0.5 + 0.4 * math.sin(math.radians(store.orbit1_ang)))
                 
             # Orbit 2
             frame:
                 xysize (20, 20)
                 background Solid("#ff0000")
                 yalign 0.5 xanchor 0.5
-                xpos (store.orbit2_ang / 360.0)
+                xpos (0.5 + 0.4 * math.sin(math.radians(store.orbit2_ang)))
                 
-        textbutton "ALINHAR!" action [If(check_orbit_align(), true=Return("win"), false=Return("lose"))] xalign 0.5 text_size 40
+        textbutton "ALINHAR!" action Function(try_align_orbits) xalign 0.5 text_size 40
 
 
 # 7. Harem - Amigo Oculto

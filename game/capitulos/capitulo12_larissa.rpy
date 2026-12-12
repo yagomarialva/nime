@@ -1,5 +1,6 @@
 label capitulo12_larissa:
     scene bg quadra with fade
+    play music "music/quadra_de_voley.mp3" fadein 1.0
     
     narrator "O campeonato universitário final. O passaporte de Larissa para a liga profissional."
     
@@ -52,4 +53,4 @@ label capitulo12_larissa:
             narrator "Ela suspirou, o brilho competitivo sumindo completamente dos olhos dela. Nós evitaríamos o pior, mas eu sabia que uma parte dela havia morrido ali."
             
     scene black with fade
-    call end_of_chapter_validation("capitulo13")
+    call end_of_chapter_validation("capitulo13") from _call_end_of_chapter_validation_27

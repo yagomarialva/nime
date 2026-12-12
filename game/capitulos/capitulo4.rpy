@@ -38,7 +38,7 @@ label capitulo4:
     hide katia
     
     # === LOOP DO MAPA CAP 4 ===
-    narrator "O clima da casa despencou. O peso da depressão da Larissa era sentido por todas nós. Eu tinha que dar um jeito nisso."
+    narrator "O silêncio do quarto dela parecia se espalhar pelo corredor inteiro. Eu precisava fazer alguma coisa."
     
     $ dia_atual = 4
     $ periodo_atual = 1

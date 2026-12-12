@@ -25,3 +25,5 @@ label capitulo15_camille:
         camille "E você, meu amor... Você é o meu norte magnético. Minha casa. Minha alma gêmea."
         narrator "Longe das falsas promessas, o nosso universo particular era a coisa mais real que eu já havia sentido."
         jump creditos_finais
+    else:
+        jump creditos_finais

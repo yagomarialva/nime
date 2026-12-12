@@ -4,10 +4,11 @@ label capitulo8:
         
     scene bg casa_interior with fade
     
-    narrator "O contraste entre a brisa da praia e o corredor escuro da Rua Aurora, 57 foi violento. A casa não cheirava mais à fumaça... mas cheirava fortemente a produtos químicos."
+    narrator "O contraste entre a brisa da praia e o corredor escuro da Rua Aurora, 57 foi violento. A casa não cheirava mais a fumaça... mas cheirava fortemente a produtos químicos."
+    narrator "Com o diário de 1970 ainda pesando no fundo da minha mochila, cada mancha naquelas paredes parecia me encarar de volta. Mas não tive tempo de investigar."
     
-    show nicole sad at left
-    show samantha neutral at right
+    show nicole sad at pos_5_1
+    show samantha neutral at pos_5_2
     
     nicole "Pelo menos a prefeitura tirou a fuligem pesada. Mas olha o estado dessas paredes..."
     
@@ -15,7 +16,7 @@ label capitulo8:
     
     narrator "Antes que pudéssemos sequer colocar as malas no chão, a porta da frente se abriu. O Professor Wendell entrou, segurando uma prancheta."
     
-    show professor_wendell neutral at center
+    show professor_wendell neutral at pos_5_3
     
     professor_wendell "Boa tarde. Vejo que retornaram do litoral."
     
@@ -23,13 +24,13 @@ label capitulo8:
     
     professor_wendell "Vim entregar a avaliação do Engenheiro da Universidade. A casa perdeu 30%% da integridade estética e parte do isolamento térmico."
     
-    show katia angry at right
+    show katia angry at pos_5_4
     
     katia "O que quer dizer 'estética'? A estrutura está firme, não tá?"
     
     professor_wendell "Estruturalmente, sim. Mas a Universidade tem padrões. Esta residência está temporariamente inabilitada para o programa de Edital de Moradia Estudantil."
     
-    show larissa sad at left
+    show larissa sad at pos_5_5
     
     larissa "Isso significa... que nós fomos despejadas?"
     
@@ -41,7 +42,7 @@ label capitulo8:
     
     professor_wendell "Uma reforma dessas levaria semanas e custaria muito caro."
     
-    mc "A gente não precisa de equipe! Nós temos a Huey que é da Arquitetura, a Larissa e a Katia pra força bruta. Nós conseguimos."
+    mc "A gente não precisa de equipe! A Huey domina perspectiva e design espacial, e a Larissa e a Katia dão conta do pesado. Nós conseguimos."
     
     narrator "Wendell olhou para o meu rosto determinado, e depois para as garotas."
     
@@ -49,8 +50,9 @@ label capitulo8:
     
     nicole "Eu tenho economias da minha mesada e não ligo de gastar com o meu quarto."
     
-    professor_wendell "Eu... Vocês têm três dias. Se na minha inspeção final a casa não estiver digna do padrão da universidade, eu assino o despejo."
+    professor_wendell "Eu... Vocês têm até sexta-feira. Se na minha inspeção final a casa não estiver digna do padrão da universidade, eu assino o despejo."
     
+    hide professor_wendell
     narrator "Ele virou as costas e saiu. As garotas olharam para mim."
     
     mc "Certo, pessoal. Operação Reforma Extrema começa agora! Vamos dividir as tarefas!"
@@ -98,6 +100,8 @@ label loop_mapa_cap8:
         call expression evt_label from _call_expression_7
         
         $ game_events.mark_completed(evt_label)
+    elif local_escolhido == "descansar":
+        narrator "Tirei alguns minutos para respirar e recuperar o fôlego longe da poeira da reforma."
     else:
         narrator "Fui até [local_escolhido], peguei alguns baldes de tinta e varri o chão."
         $ update_player_stat("energy", -5)

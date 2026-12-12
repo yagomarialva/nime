@@ -3,7 +3,7 @@ label capitulo6:
         $ persistent.unlocked_chapters.append("capitulo6")
         
     scene black with fade
-    play sound "spark.ogg"
+    # play sound "spark.ogg"  # SFX ausente no repositório
     
     narrator "O calor era insuportável antes mesmo de eu abrir os olhos."
     
@@ -21,7 +21,7 @@ label capitulo6:
     
     nicole "SAIAM! TODO MUNDO PRA RUA AGORA!"
     
-    narrator "Nicole estava coordenando a evacuação, empurrando Katia e Camille para a escada. Larissa vinha mancando na cadeira de rodas."
+    narrator "Nicole coordenava a evacuação, empurrando Katia e Camille para a escada. Larissa descia devagar, mancando e se apoiando no corrimão por causa do joelho."
     
     mc "Estão todas aí?!"
     
@@ -55,15 +55,15 @@ label menu_resgate_incendio:
             $ add_affinity_points("katia", 30)
             
         "Salvar o Casaco de Grife da Nicole":
-            narrator "Nicole gritou que a última peça da avó dela estava no armário. Eu abri a porta fumegante e puxei o casaco italiano."
+            narrator "Empurrei Samantha para o corredor seguro. Nicole gritou que a última peça da avó dela estava no armário. Abri a porta fumegante e puxei o casaco italiano."
             $ add_affinity_points("nicole", 30)
             
         "Salvar o Caderno de Rascunhos da Huey":
-            narrator "Huey estava em choque, olhando o papel virar cinzas. Eu agarrei a mochila dela, cheia de todas as plantas e desenhos dos últimos anos."
+            narrator "Empurrei Samantha para fora da fumaça. Huey estava paralisada, vendo o papel virar cinzas. Agarrei a mochila dela, cheia de esboços e desenhos dos últimos anos."
             $ add_affinity_points("huey", 30)
             
         "Salvar o Altar de Incensos da Camille":
-            narrator "Corri pelo corredor e peguei o altar de madeira sagrada da Camille que ela deixou para trás. Queimou minha mão, mas consegui."
+            narrator "Coloquei Samantha a salvo na escada e corri pelo corredor para pegar o altar de madeira da Camille que ela deixou para trás. Queimou minha mão, mas consegui."
             $ add_affinity_points("camille", 30)
             
         "Mergulhar nas chamas e salvar TUDO (Requer 10 Físico)":
@@ -71,7 +71,7 @@ label menu_resgate_incendio:
                 narrator "Eu não ia deixar a casa engolir a história delas. Puxei o ar com força, meus pulmões arderam."
                 mc "VÃO PRA FORA, EU CUBRO VOCÊS!"
                 narrator "Usando todo o meu vigor físico treinado, mergulhei nos escombros. Chutei portas pesadas, arrastei a mesa da Samantha, joguei a mala da Nicole pela janela e trouxe a caixa da Katia num braço enquanto segurava as medalhas e os cadernos no outro."
-                narrator "Quando caí no gramado com os braços cheios de fuligem e tesouros, as seis me olharam como se eu fosse um deus."
+                narrator "Quando caí no gramado com os braços cheios de fuligem e tesouros, as seis me olharam entre o alívio e o espanto, como se não acreditassem no que eu tinha acabado de fazer."
                 $ update_player_stat("energy", -50)
                 $ add_affinity_points("samantha", 20)
                 $ add_affinity_points("larissa", 20)
@@ -120,9 +120,9 @@ label menu_resgate_incendio:
     
     mc "Vocês tão malucas. Nós não somos pedreiros."
     
-    katia "Você que é nerd de RPG, pensa nisso como *crafting*. Ou a gente reforma o teto e convence o inspetor, ou vamos cada um pra um canto."
+    katia "Pensa nisso como fase de sobrevivência, já que vocês vivem enfiados em jogo. Ou a gente reforma o teto e convence o inspetor, ou vamos cada um pra um canto."
     
-    narrator "Eu olhei para as cinco garotas na sala. Sujas de fuligem, cansadas, mas juntas."
+    narrator "Olhei ao redor da sala — cinco delas me encaravam, sujas de fuligem e exaustas, enquanto Samantha continuava encolhida perto da escada, ainda em choque."
     
     mc "Ok. Peguem as vassouras. Nós temos uma casa pra reconstruir."
     
@@ -151,7 +151,7 @@ label menu_resgate_incendio:
 
 label loop_mapa_cap6:
     if dia_atual >= 7:
-        mc "Chegou a hora. O inspetor da prefeitura universitária chegou. Eu preciso usar tudo o que tenho de conversa para não sermos despejados."
+        mc "É agora. O inspetor da prefeitura universitária acabou de estacionar lá fora. Vou precisar de todo o meu poder de convencimento para não sermos despejados."
         jump capitulo6_inspecao
 
     call screen mapa_modal
@@ -160,10 +160,19 @@ label loop_mapa_cap6:
     
     if local_escolhido is None:
         jump loop_mapa_cap6
+
+    if local_escolhido == "descansar":
+        scene bg casa_interior with dissolve
+        mc "Estou exausto demais para continuar mexendo nos escombros. Vou descansar um pouco aqui embaixo."
+        call avancar_tempo(0) from _call_avancar_tempo_cap6_descansar
+        jump loop_mapa_cap6
         
     # Impedir acesso ao quarto porque está destruído
     if local_escolhido == "quarto":
         mc "O segundo andar tá isolado e destruído. Não posso subir lá."
+        if store.player_stats["energy"] < 10:
+            mc "Como estou sem energia, vou tirar um cochilo rápido aqui na sala mesmo."
+            call avancar_tempo(0) from _call_avancar_tempo_cap6_quarto_fallback
         jump loop_mapa_cap6
 
     # Podemos desencorajar a ida ao campus, já que a casa precisa ser consertada.

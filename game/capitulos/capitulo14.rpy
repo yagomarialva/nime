@@ -43,6 +43,9 @@ label capitulo14:
     
     narrator "Era hora de empacotar as coisas e trancar a casa na Rua Aurora para sempre."
     
+    if not hasattr(store, 'escolha_fogos'):
+        $ escolha_fogos = "grupo"
+
     if escolha_fogos == "larissa":
         jump capitulo14_larissa
     elif escolha_fogos == "camille":
@@ -55,5 +58,5 @@ label capitulo14:
         jump capitulo14_nicole
     elif escolha_fogos == "huey":
         jump capitulo14_huey
-    elif escolha_fogos == "harem" or escolha_fogos == "grupo":
+    else:
         jump capitulo14_harem

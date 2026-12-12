@@ -16,6 +16,10 @@ label local_sem_evento(local_nome):
         jump minigame_jogos
     elif local_nome == "quarto":
         jump quarto_protagonista
+    elif local_nome == "descansar":
+        scene black with dissolve
+        mc "Decido descansar um pouco e recuperar o fôlego enquanto o tempo passa."
+        return
     elif local_nome in ["sala_jantar", "cozinha_escura", "quintal"]:
         if store.dia_atual >= 6 and store.dia_atual <= 7: # Estamos no capítulo 6 (reformas)
             if local_nome == "sala_jantar":

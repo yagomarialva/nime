@@ -36,7 +36,7 @@ label evento_cap7_katia:
                 narrator "Katia acompanhou o desenho, e o rosto endurecido dela foi suavizando."
                 katia "Uma porta falsa por trás de uma prateleira de livros? Isso é estúpido... e perfeito."
                 narrator "Ela abriu um sorriso largo."
-                katia "Eu vou cobrar essa porta, admin. Não vá quebrar a promessa."
+                katia "Eu vou cobrar essa porta, herói. Não ouse quebrar a promessa."
                 $ add_affinity_points("katia", 25)
             else:
                 mc "Queria ter uma ideia melhor pra consertar sua porta, mas minha cabeça tá travada."

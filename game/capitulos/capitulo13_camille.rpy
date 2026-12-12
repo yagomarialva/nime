@@ -6,7 +6,7 @@ label capitulo13_camille:
         narrator "Ela tinha ido embora sem se despedir, bloqueado meu número e deletado suas redes. Mergulhada no cinismo da mentira que descobriu, ela preferiu se isolar de todos."
         narrator "E de mim."
         scene black with fade
-        centered "{b}FIM DE JOGO - CAMINHO RUÍM (Camille){/b}"
+        centered "{b}FIM DE JOGO - CAMINHO RUIM (Camille){/b}"
         return
         
     elif status_camille == "amizade":
@@ -18,7 +18,7 @@ label capitulo13_camille:
         mc "Você parece... estável."
         camille "Eu sou produtiva. Sem misticismo. A vida adulta é assim."
         narrator "Ela havia aceitado a racionalidade fria. Éramos apenas bons amigos em um mundo cinzento."
-        call end_of_chapter_validation("capitulo14")
+        call end_of_chapter_validation("capitulo14") from _call_end_of_chapter_validation_30
         
     elif status_camille == "romance":
         scene bg parque with fade
@@ -33,4 +33,6 @@ label capitulo13_camille:
         narrator "Ela pegou a minha mão, entrelaçando nossos dedos com uma firmeza nova e gentil."
         camille "E eu quero começar construindo algo com você."
         narrator "Ela encostou a testa na minha, fechando os olhos. O mundo dela estava mais claro e vibrante do que nunca."
-        call end_of_chapter_validation("capitulo14")
+        call end_of_chapter_validation("capitulo14") from _call_end_of_chapter_validation_31
+    else:
+        call end_of_chapter_validation("capitulo14") from _call_end_of_chapter_validation_cap13_camille_fallback

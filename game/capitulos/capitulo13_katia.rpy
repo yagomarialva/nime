@@ -3,10 +3,10 @@ label capitulo13_katia:
         scene bg sala_reuniao with fade
         narrator "Eu não achei que o orgulho de Katia a faria tomar uma atitude suicida."
         narrator "Ela foi até o gabinete do reitor sozinha e invadiu a sala com um pé de cabra, destruindo o próprio ofício de cancelamento."
-        narrator "Ela foi expulsa da universidade, presa por invasão de propriedade e perdeu o futuro na advocacia."
+        narrator "Ela foi expulsa da universidade, presa por invasão de propriedade e perdeu o futuro no cinema."
         narrator "O último olhar dela para mim, antes de ser levada pelos seguranças do campus, foi de puro ódio."
         scene black with fade
-        centered "{b}FIM DE JOGO - CAMINHO RUÍM (Katia){/b}"
+        centered "{b}FIM DE JOGO - CAMINHO RUIM (Katia){/b}"
         return
         
     elif status_katia == "amizade":
@@ -14,11 +14,11 @@ label capitulo13_katia:
         play music "music/biblioteca.mp3" fadein 1.0
         narrator "O reitor venceu. O Grêmio Estudantil e o Clube de Cinema foram dissolvidos para sempre."
         show katia neutral at center
-        narrator "Katia mudou-se para os fundos da biblioteca. Cercada por pilhas de códigos civis e livros de doutrina, ela estudava como uma máquina."
-        katia "Oi. O que você quer? Eu tenho que ler mais três acórdãos."
+        narrator "Katia mudou-se para os fundos da biblioteca. Cercada por pilhas de roteiros técnicos e manuais de edição, ela estudava como uma máquina."
+        katia "Oi. O que você quer? Eu tenho que revisar mais três roteiros."
         mc "Nada... só vim ver como você estava."
-        narrator "A chama da liderança dela havia sido apagada. Ela seria uma ótima advogada civil, mas a alma política dela estava morta."
-        call end_of_chapter_validation("capitulo14")
+        narrator "A chama rebelde dela havia sido apagada. Ela seria uma ótima montadora comercial, mas a alma de cineasta dela estava morta."
+        call end_of_chapter_validation("capitulo14") from _call_end_of_chapter_validation_36
         
     elif status_katia == "romance":
         scene bg pátio with fade
@@ -32,4 +32,6 @@ label capitulo13_katia:
         mc "Todo líder político precisa de um excelente chefe de gabinete."
         katia "E de um parceiro pro resto da vida também."
         narrator "Ela largou o megafone no chão, puxou a gola da minha camisa e me beijou na frente das câmeras da universidade inteira."
-        call end_of_chapter_validation("capitulo14")
+        call end_of_chapter_validation("capitulo14") from _call_end_of_chapter_validation_37
+    else:
+        call end_of_chapter_validation("capitulo14") from _call_end_of_chapter_validation_cap13_katia_fallback

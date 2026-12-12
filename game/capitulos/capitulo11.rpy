@@ -20,7 +20,7 @@ label capitulo11:
         show larissa happy at right
         
         katia "Minha família vai viajar para a Europa, mas eu disse a eles que preciso organizar os arquivos do grêmio."
-        larissa "E eu falei pro meu pai que os treinos de vôlei não podem parar. Até no frio."
+        larissa "E eu falei pro meu pai que os treinos de vôlei não podem parar. Nem nas férias."
         
         hide katia
         hide larissa
@@ -28,7 +28,7 @@ label capitulo11:
         show camille gentle at right
         
         nicole "Achei que o flat que minha mãe queria alugar era luxuoso, mas descobri que a companhia daqui é mais exclusiva."
-        camille "As energias desta casa estão alinhadas demais para serem quebradas no solstício de inverno."
+        camille "As energias desta casa estão alinhadas demais para serem quebradas no solstício de verão."
         
         hide nicole
         hide camille
@@ -36,7 +36,7 @@ label capitulo11:
         show huey neutral at right
         
         samantha "O ping do servidor é melhor aqui. E o evento de Natal do meu MMO começou hoje."
-        huey "A probabilidade estatística de eu ter um colapso por tédio na casa dos meus pais é de 99.8%%."
+        huey "Se eu voltar pra casa dos meus pais agora, vou passar o mês inteiro sem inspiração pra pintar nada."
         
         hide samantha
         hide huey
@@ -47,7 +47,7 @@ label capitulo11:
     else:
         narrator "As despedidas foram longas. Abraços apertados, promessas de mandar mensagens todo dia e ameaças de quem deixasse a pia suja enquanto estivessem fora."
         
-        narrator "Logo, a casa enorme de cinco quartos abrigava apenas duas pessoas."
+        narrator "Logo, a casa inteira abrigava apenas duas pessoas."
         
         narrator "Eu. E a pessoa por quem meu coração batia mais forte."
         
@@ -63,3 +63,5 @@ label capitulo11:
             jump capitulo11_nicole
         elif escolha_fogos == "huey":
             jump capitulo11_huey
+        else:
+            jump capitulo11_harem

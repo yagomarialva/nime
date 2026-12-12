@@ -190,7 +190,7 @@ label epilogo_final:
         narrator "[progress_message]"
         narrator "A jornada havia sido mais do que uma experiência de moradia. Foi um momento de transformação, onde os laços se fortaleceram e os corações se abriram."
         
-        show samantha happy at left
+        show samantha happy at pos_6_4
         samantha "Parece que nossa república realmente nos uniu de uma forma especial, né?"
         hide samantha
         
@@ -209,7 +209,7 @@ label epilogo_final:
         narrator "A jornada havia sido especial, mas senti que ainda havia muito a descobrir sobre essas pessoas incríveis que haviam se tornado parte da minha vida."
         
         show katia neutral at left
-        katia "N-não é como se eu estivesse preocupada ou qualquer coisa assim... mas talvez precisemos de mais tempo para nos conhecer melhor."
+        katia "Não me olha assim. Só acho que a nossa história ainda merece algumas cenas extras antes dos créditos."
         hide katia
         
         show camille gentle at right
@@ -237,8 +237,8 @@ label epilogo_reunion:
     
     # Reunião emocional - cada personagem cresceu
     scene bg cafeteria with dissolve
-    show nicole happy at left
-    show camille gentle at right
+    show nicole happy at pos_6_1
+    show camille gentle at pos_6_2
     
     nicole "Consegui! O projeto de apoio aos artistas foi aprovado pela universidade!"
     camille "E meu centro de bem-estar criativo abriu semana passada. As energias estão fluindo perfeitamente."
@@ -246,22 +246,22 @@ label epilogo_reunion:
     $ add_affinity_points("nicole", 5, "Sucesso no projeto de apoio aos artistas")
     $ add_affinity_points("camille", 5, "Abertura do centro de bem-estar criativo")
     
-    show katia happy at center
+    show katia happy at pos_6_3
     katia "Meu filme sobre nossa república ganhou o festival estudantil. Acho que vocês me inspiraram a fazer algo... menos sombrio."
     
     $ add_affinity_points("katia", 5, "Sucesso no festival estudantil")
     
-    show samantha happy at left
+    show samantha happy at pos_6_4
     samantha "E meu canal explodiu! Quem diria que compartilhar nossas aventuras de RPG seria tão popular?"
     
     $ add_affinity_points("samantha", 5, "Sucesso no canal de RPG")
     
-    show larissa happy at right
+    show larissa happy at pos_6_5
     larissa "Estou capitã do time de vôlei agora! E sabe o que é mais legal? Ensino meditação pós-treino. Aprendi com alguém especial..."
     
     $ add_affinity_points("larissa", 5, "Liderança no time de vôlei")
     
-    show huey gentle at center
+    show huey gentle at pos_6_6
     huey "Minha primeira exposição individual é no próximo mês. E todas vocês estão no convite como 'musas inspiradoras'."
     
     $ add_affinity_points("huey", 5, "Primeira exposição individual")
@@ -315,7 +315,7 @@ label final_romantico:
     elif personagem == "samantha":
         show samantha happy at center
     elif personagem == "katia":
-        show katia happy at center
+        show katia happy at pos_6_3
     elif personagem == "huey":
         show huey happy at center
     elif personagem == "larissa":
@@ -341,7 +341,7 @@ label final_romantico:
 label final_familiar:
     scene bg sala_casa with dissolve
     show nicole happy at left
-    show katia happy at center
+    show katia happy at pos_6_3
     show samantha happy at right
     
     hide nicole

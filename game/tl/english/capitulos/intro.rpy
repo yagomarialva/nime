@@ -226,7 +226,7 @@ translate english explicar_mecanicas_b53699b2:
 translate english iniciar_aventura_5b7fcb65:
 
     # sombra "🌟 Your journey at Solária College is about to begin, [nome]."
-    sombra "🌟 Your journey at Solária College is about to begin, [nome]."
+    sombra "🌟 Your journey at Solaria College is about to begin, [nome]."
 
 # game/capitulos/intro.rpy:104
 translate english iniciar_aventura_7236d081:
@@ -335,4 +335,132 @@ translate english strings:
     # game/capitulos/intro.rpy:50
     old "I prefer to discover by playing"
     new "I prefer to discover by playing"
+
+# TODO: Translation updated at 2026-12-08 00:32
+
+# game/capitulos/intro.rpy:13
+translate english intro_89c666ae:
+
+    # narrator "Aviso: Esta obra é recomendada para maiores de 18 anos. Todos os personagens têm 18 anos ou mais."
+    narrator "Notice: This work is intended for audiences 18 and older. All characters are 18 years of age or older."
+
+# game/capitulos/intro.rpy:19
+translate english intro_bea71652:
+
+    # narrator "Este conteúdo não é adequado para menores de idade. Obrigado pela compreensão."
+    narrator "This content is not suitable for minors. Thank you for your understanding."
+
+# game/capitulos/intro.rpy:26
+translate english intro_e912bf54:
+
+    # narrator "NIME é uma história de romance universitário, escolhas e convivência — focada em conexões humanas, não em conteúdo explícito."
+    narrator "NIME is a story about college romance, choices, and living together — focused on human connections, not explicit content."
+
+# game/capitulos/intro.rpy:32
+translate english intro_b6a4af11:
+
+    # narrator "A rodinha esquerda da minha mala travou pela terceira vez antes mesmo de eu cruzar o portão da Faculdade Solária."
+    narrator "The left wheel of my suitcase jammed for the third time before I even made it through the gates of Solaria College."
+
+# game/capitulos/intro.rpy:33
+translate english intro_d7a2d29a:
+
+    # narrator "Com o sol das oito da manhã batendo direto na nuca e a alça da mochila cortando meu ombro, eu parecia menos um calouro promissor e mais um fugitivo."
+    narrator "With the eight a.m. sun beating straight onto the back of my neck and my backpack strap digging into my shoulder, I looked less like a promising freshman and more like a fugitive."
+
+# game/capitulos/intro.rpy:35
+translate english intro_d4d2450f:
+
+    # mc "Quarenta e sete reais e oitenta centavos."
+    mc "Forty-seven reais and eighty cents."
+
+# game/capitulos/intro.rpy:37
+translate english intro_24cfaa3d:
+
+    # narrator "Bloqueei a tela do celular antes que o saldo da conta bancária me desse ainda mais azia. Na barra de notificações, a mensagem do dono da pensão continuava sem resposta."
+    narrator "I locked my phone screen before my bank balance could give me even worse heartburn. In the notification bar, the boarding house landlord's message was still sitting unanswered."
+
+# game/capitulos/intro.rpy:38
+translate english intro_87ff3631:
+
+    # narrator "A bolsa integral de Arte e Comunicação pagava minhas aulas, meus livros e até o bandejão. Só não pagava um teto."
+    narrator "My full scholarship in Art and Communication covered my classes, my books, and even the campus dining hall. It just didn't cover a roof over my head."
+
+# game/capitulos/intro.rpy:40
+translate english intro_4c61cc4d:
+
+    # narrator "Ao meu redor, outros estudantes riam em grupos, segurando copos de café que custavam metade do meu orçamento semanal."
+    narrator "Around me, other students laughed in groups, holding coffee cups that cost half my weekly budget."
+
+# game/capitulos/intro.rpy:41
+translate english intro_33df9a2c:
+
+    # narrator "Eu precisava de um milagre, de um terceiro bico noturno ou de um banco de praça bem macio."
+    narrator "I needed a miracle, a third night gig, or a very soft park bench."
+
+# game/capitulos/intro.rpy:43
+translate english intro_eaf650f2:
+
+    # narrator "Foi quando um papel torto, preso no canto inferior do mural de avisos do pátio, chamou minha atenção."
+    narrator "That's when a crooked flyer, pinned to the bottom corner of the courtyard bulletin board, caught my eye."
+
+# game/capitulos/intro.rpy:45
+translate english intro_562ad7a7:
+
+    # mc "'Edital de Moradia Cultural — Rua Aurora, 57'?"
+    mc "'Cultural Housing Grant — 57 Aurora Street'?"
+
+# game/capitulos/intro.rpy:47
+translate english intro_6e54330a:
+
+    # narrator "O carimbo da coordenação estava meio borrado, mas as palavras principais saltavam aos olhos: moradia gratuita para alunos de Arte e Comunicação. Seis vagas. Reunião extraordinária hoje, às oito e meia, no Auditório Principal."
+    narrator "The department's stamp was a little smudged, but the key words jumped right off the page: free housing for Art and Communication students. Six spots. Emergency meeting today at eight-thirty in the Main Auditorium."
+
+# game/capitulos/intro.rpy:49
+translate english intro_6d30e45b:
+
+    # narrator "Olhei para o relógio no celular. Oito e vinte e dois."
+    narrator "I checked the clock on my phone. Eight twenty-two."
+
+# game/capitulos/intro.rpy:51
+translate english intro_d6e61ec9:
+
+    # mc "Seis vagas. Moradia de graça no centro."
+    mc "Six spots. Free housing downtown."
+
+# game/capitulos/intro.rpy:53
+translate english intro_eccd6252:
+
+    # narrator "Ninguém oferece uma casa inteira sem cobrar algum preço escondido. Mas, com quarenta e sete reais no bolso, eu não tinha o luxo de desconfiar antes de entrar na sala."
+    narrator "Nobody offers up an entire house without some hidden catch. But with forty-seven reais in my pocket, I didn't have the luxury of being skeptical before stepping into the room."
+
+# game/capitulos/intro.rpy:54
+translate english intro_c4b97b7a:
+
+    # narrator "Apertei a alça da mala, ignorei o protesto da rodinha quebrada e corri em direção ao auditório."
+    narrator "I gripped my suitcase handle, ignored the protest of the broken wheel, and sprinted toward the auditorium."
+
+translate english strings:
+
+    # game/capitulos/intro.rpy:16
+    old "Confirmo que tenho 18 anos ou mais."
+    new "I confirm that I am 18 years old or older."
+
+    # game/capitulos/intro.rpy:18
+    old "Sou menor de 18 anos."
+    new "I am under 18 years old."
+
+# TODO: Translation updated at 2026-12-09 22:27
+
+# game/capitulos/intro.rpy:47
+translate english intro_3d7bb74a:
+
+    # narrator "O carimbo da coordenação estava meio borrado, mas as palavras principais saltavam aos olhos: moradia gratuita para alunos de Arte e Comunicação. Sete vagas. Reunião extraordinária hoje, às oito e meia, no Auditório Principal."
+    narrator "The administration stamp was a little smudged, but the key words jumped right off the page: free housing for Arts and Communication students. Seven spots. Special meeting today at eight-thirty in the Main Auditorium."
+
+# game/capitulos/intro.rpy:51
+translate english intro_41c2af64:
+
+    # mc "Sete vagas. Moradia de graça no centro."
+    mc "Seven spots. Free housing downtown."
 

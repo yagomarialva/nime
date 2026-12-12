@@ -11,7 +11,7 @@ label evento_cap8_biblioteca:
     
     samantha "Eu não entendo a hitbox desse azulejo. Ele espalha a massa de forma assimétrica e a física do cimento não cola!"
     
-    huey "Samantha, você está aplicando regras de renderização poligonal em fluidos não-newtonianos do mundo real. O atrito depende do material."
+    huey "Samantha, argamassa não é textura de jogo. Se você não respeitar a umidade da parede, tudo vai escorrer."
     
     mc "Como está o projeto da reforma, equipe técnica?"
     
@@ -30,7 +30,7 @@ label evento_cap8_biblioteca:
                 narrator "Peguei o caderno da Huey e comecei a desenhar um grid de alinhamento."
                 mc "Nós não vamos 'construir'. Vamos criar uma ilusão ótica. Vamos aplicar gesso apenas nos ângulos de visão do Professor Wendell quando ele entrar pela porta. A gente esconde o dano principal com os móveis."
                 samantha "Um truque de câmera! Um culling de oclusão!"
-                huey "Enganar os olhos usando geometria e sombra... Sim. Reduz o tempo de obra em 80%% e resolve a parte estética."
+                huey "Enganar os olhos usando perspectiva, luz e sombra... É praticamente trompe-l'oeil. Reduz o trabalho pesado em 80%% e resolve a parte visual."
                 narrator "As duas deram um *high-five* completamente descoordenado, derrubando um estojo de lápis."
                 $ add_affinity_points("samantha", 25)
                 $ add_affinity_points("huey", 25)

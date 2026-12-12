@@ -2,78 +2,78 @@ label capitulo10_huey:
     scene bg biblioteca with dissolve
     play music "music/biblioteca.mp3" fadein 1.0
     
-    narrator "A prova de Estrutura de Dados e Análise Algorítmica era o terror da faculdade. Mas Huey geralmente sorria diante dela."
+    narrator "A entrega do portfólio final de Teoria das Cores e Composição era o terror do curso de Artes. Mas Huey geralmente sorria diante de qualquer tela em branco."
     narrator "Não hoje."
     
     show huey sad at center
     
-    narrator "Ela estava parada na frente da lousa do grupo de estudos, encarando um quadro cheio de equações apagadas pela metade."
+    narrator "Ela estava parada na frente da mesa do grupo de estudos, encarando um caderno de esboços cheio de traços rabiscados e apagados pela metade."
     
-    mc "Huey? A prova é daqui a dois dias. Seus resumos estatísticos sumiram da mesa."
+    mc "Huey? A entrega é daqui a dois dias. Seus estudos de paleta sumiram da mesa."
     
-    huey "Meu processamento analítico foi comprometido."
+    huey "Meu olhar está completamente fora de foco."
     
     mc "O quê? Como assim?"
     
-    narrator "Ela virou pra mim. Os olhos, geralmente afiados e focados, estavam desfocados e marejados."
+    narrator "Ela virou pra mim. Os olhos, geralmente atentos a cada detalhe e matiz, estavam cansados e marejados."
     
-    huey "A equação preditiva para a prova é simples. O problema é a variável externa que eu introduzi no meu ecossistema diário."
+    huey "Eu sempre consegui traduzir o mundo em formas e tons. O problema é que entrou uma cor nova no meu cotidiano, e eu não sei mais misturar o resto."
     
-    mc "Que variável?"
+    mc "Que cor?"
     
     huey "Você."
     
     narrator "Dei um passo para trás, surpreso."
     
-    huey "Meu coração bate em uma frequência de 120bpm quando você está na sala. Isso reduz a oxigenação do meu córtex pré-frontal. Eu não consigo focar nas fórmulas porque meu cérebro insiste em recalcular os cenários de interação com você."
+    huey "Meu coração dispara toda vez que você entra na sala. Eu tento desenhar as sombras e as proporções da referência, mas minha mão só pensa em procurar a sua. Eu perdi o controle do meu próprio traço."
     
-    mc "Eu tô... atrapalhando seus estudos?"
+    mc "Eu tô... atrapalhando o seu trabalho?"
     
-    huey "Sim. E o mais ilógico de tudo..."
+    huey "Sim. E o mais assustador de tudo..."
     
     narrator "Ela andou até mim, parando a centímetros de distância."
     
-    huey "É que eu não quero consertar esse erro de sistema. Eu quero manter a variável."
+    huey "É que eu não quero apagar esse borrão. Eu quero que você continue na tela."
     
     mc "Huey..."
     
-    narrator "Segurei a mão dela. Estava fria. Ela estava genuinamente em pânico com os próprios sentimentos."
+    narrator "Segurei a mão dela. Estava fria e manchada de grafite. Ela estava genuinamente em pânico com os próprios sentimentos."
     
-    mc "Sentimentos não são algoritmos, Huey. Eles não precisam ser resolvidos ou quantificados. Você só precisa aceitá-os."
+    mc "A arte não precisa ser perfeita o tempo todo, Huey. Sentimentos não cabem numa régua ou numa escala de tons. Você só precisa deixá-los respirar."
     
-    mc "Nós vamos sentar agora, e eu vou segurar a sua mão enquanto você resolve a primeira equação daquela lousa. E eu prometo que, quando o seu coração estabilizar, você vai ver que eu não sou um bug. Eu sou uma feature."
+    mc "Nós vamos sentar agora, e eu vou segurar a sua mão enquanto você faz o primeiro esboço daquele caderno. E eu prometo que, quando a sua respiração acalmar, você vai ver que eu não tô estragando a sua obra. Eu tô aqui pra somar."
     
     narrator "O primeiro sorriso genuíno da noite apareceu no rosto dela."
     
-    huey "Uma feature. Eu aprecio a analogia de software."
+    huey "Uma cor que soma... Eu gosto dessa ideia."
     
     $ init_simon_game()
 label loop_simon_huey:
     call screen minigame_simon
     
     if _return == "lose":
-        huey "Meus BPMs voltaram a subir. O estresse cardiovascular é inevitável."
-        mc "Respira. Olha pra sequência de novo. Nós vamos abaixar isso."
+        huey "Minha mão tremeu de novo... O traço saiu torto."
+        mc "Respira fundo. Olha pra sequência de cores de novo. A gente faz junto."
         $ init_simon_game()
         jump loop_simon_huey
         
     scene black with fade
     
-    narrator "Ela estudou com a minha mão sobre a dela. O ritmo cardíaco dela se acalmou, e a genialidade voltou a fluir livremente."
-    narrator "Na prova, ela tirou 10. A maior nota da turma."
+    narrator "Ela trabalhou com a minha mão sobre a dela. A respiração dela se acalmou, e a sensibilidade voltou a fluir livremente pelo papel."
+    narrator "Na avaliação final, ela tirou 10. O maior elogio da banca."
     
     scene bg sala_jantar with dissolve
     
     show huey gentle at center
     
-    narrator "Quando ela chegou em casa, não disse nada. Apenas andou até mim no sofá, tirou os óculos e sentou no meu colo."
+    narrator "Quando ela chegou em casa, não disse nada. Apenas andou até mim no sofá, tirou os fones do pescoço e sentou ao meu lado, apoiando-se em mim."
     
     mc "Isso é novo."
     
-    huey "Atualização de firmware. Contato físico foi classificado como prioridade de Nível 1."
+    huey "Eu decidi parar de observar de longe. Quero sentir de perto."
     
-    narrator "E então ela me beijou, um beijo curioso no início, mas que rapidamente encontrou um ritmo perfeito."
+    narrator "E então ela me beijou, um beijo tímido no início, mas que rapidamente encontrou um ritmo doce e seguro."
     
-    huey "A variável foi integrada com sucesso. Obrigado, player."
+    huey "Você virou a minha cor favorita, [nome]."
     
-    call end_of_chapter_validation("capitulo11")
+    call end_of_chapter_validation("capitulo11") from _call_end_of_chapter_validation_6

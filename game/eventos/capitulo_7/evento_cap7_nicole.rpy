@@ -15,7 +15,7 @@ label evento_cap7_nicole:
     
     nicole "Sabe de uma coisa? Nas férias de verão, minha mãe me levava pros Alpes Suíços ou pras Ilhas Maldivas. Era lindo. Mas eu odiava cada segundo."
     
-    mc "Por que?"
+    mc "Por quê?"
     
     nicole "Porque não era férias. Era um desfile militar. Eu tinha que estar maquiada, vestida perfeitamente, sorrir para os executivos associados do meu avô. Cada jantar era um campo minado diplomático."
     

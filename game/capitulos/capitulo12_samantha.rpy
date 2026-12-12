@@ -17,7 +17,7 @@ label capitulo12_samantha:
     
     narrator "Ela levou o dedo até o teclado, o cursor pairando sobre o botão de 'Delete Repository'."
     
-    samantha "Vou apagar tudo. Eu vou fechar os servidores e desistir. Eu não aguento isso, player."
+    samantha "Vou apagar tudo. Eu vou fechar os servidores e desistir. Eu não aguento isso, [nome]."
     
     menu:
         "Eles são bots na sua raid. Vamos filtrar o hate e focar nos comentários de quem realmente jogou.":
@@ -48,4 +48,4 @@ label capitulo12_samantha:
             samantha "Você não entende nada. Sai do meu quarto, agora!"
             
     scene black with fade
-    call end_of_chapter_validation("capitulo13")
+    call end_of_chapter_validation("capitulo13") from _call_end_of_chapter_validation_29

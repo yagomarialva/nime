@@ -20,7 +20,7 @@ label capitulo5:
     
     katia "Olha aqui, Madame Botox. Essa espelunca insalubre não tem porta giratória. Ninguém te chamou."
     
-    narrator "Nicole engasgou. O choque na sala era palpável. Katia, a arqui-inimiga da Nicole, tinha acabado de se enfiar entre a herdeira rica e a mãe dela."
+    narrator "Nicole engasgou. O choque na sala era palpável. Katia, que vivia trocando farpas com a Nicole, tinha acabado de se enfiar entre a herdeira rica e a mãe dela."
     
     "Mãe da Nicole" "Não ouse se dirigir a mim."
     
@@ -39,9 +39,9 @@ label capitulo5:
     
     mc "Nicole..."
     
-    nicole "Eles vão tirar... eles vão tirar a casa de nós. Meus cartões estão bloqueados e se os advogados provarem renda alta, o professor Wendell tem que me expulsar."
+    nicole "Eles vão tirar... eles vão tirar a casa de nós. Meus cartões vão ser bloqueados às oito da manhã e, se os advogados provarem renda alta, o professor Wendell tem que me expulsar."
     
-    narrator "A muralha de gelo caiu. A síndica perfeita era apenas uma garota aterrorizada."
+    narrator "Sem a postura ensaiada, ela parecia só uma garota com medo de perder o único lugar onde podia respirar."
     
     # === LOOP DO MAPA CAP 5 ===
     $ dia_atual = 5
@@ -71,7 +71,7 @@ label loop_mapa_cap5:
         if evt_label == "evento_nicole_biblioteca":
             $ add_shared_memory("nicole_defesa", ["nicole"], "Pesquisei até os olhos sangrarem para encontrar uma brecha na lei de emancipação para salvar Nicole.")
         elif evt_label == "evento_katia_alianca":
-            $ add_shared_memory("katia_cozinha", ["katia"], "Katia quase botou fogo na cozinha tentando fazer conforto pra Nicole. Ela se importa.")
+            $ add_shared_memory("katia_cozinha", ["katia"], "Katia quase botou fogo na cozinha tentando fazer comida de conforto pra Nicole. Ela se importa.")
             
         call expression evt_label from _call_expression_4
         

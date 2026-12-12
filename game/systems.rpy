@@ -25,12 +25,12 @@ init python:
     # Retorna o nome do período formatado para a UI (com suporte a i18n)
     def get_nome_periodo(periodo_num):
         if periodo_num == 1:
-            return _("Manhã")
+            return __("Manhã")
         elif periodo_num == 2:
-            return _("Tarde")
+            return __("Tarde")
         elif periodo_num == 3:
-            return _("Noite")
-        return _("Desconhecido")
+            return __("Noite")
+        return __("Desconhecido")
 
     def _validate_player_stats():
         """Valida e corrige os status do jogador após carregar um save.
@@ -91,9 +91,9 @@ init python:
                 store.player_stats[stat_name] = new_value
                 # Notificação visual similar a Tales of Home
                 if change > 0:
-                    renpy.notify(_(f"{stat_name.capitalize()} +{change}"))
+                    renpy.notify(_("{stat} +{change}").format(stat=stat_name.capitalize(), change=change))
                 else:
-                    renpy.notify(_(f"{stat_name.capitalize()} {change}"))
+                    renpy.notify(_("{stat} {change}").format(stat=stat_name.capitalize(), change=change))
                 return True
         return False
 

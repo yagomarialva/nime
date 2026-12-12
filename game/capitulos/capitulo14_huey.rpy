@@ -7,7 +7,7 @@ label capitulo14_huey:
     
     if status_huey == "amizade":
         narrator "Huey enrolava cuidadosamente as telas encomendadas pela galeria de arte. Perfeitas. Sem cor."
-        huey "Os parâmetros logísticos da mudança foram concluídos com sucesso."
+        huey "As telas já estão embaladas e prontas para o transporte."
         mc "Você vai ficar bem?"
         huey "Financeiramente, sim. Emocionalmente, neutra."
         narrator "O abraço de despedida foi frio. A amizade havia sobrevivido à academia, mas a magia dela estava lacrada naquelas caixas."
@@ -19,12 +19,12 @@ label capitulo14_huey:
         huey "As regras burguesas de locação de imóveis não contemplam a expressão artística plena."
         narrator "Ela apertou o spray e desenhou um coração caótico, cheio de curvas assimétricas e cores pingando, direto no meio da parede da sala."
         show huey blush
-        huey "Eu tentei calcular você durante muito tempo."
-        huey "Mas o amor é a única coisa que não entra em nenhum gráfico, em nenhuma perspectiva linear."
+        huey "Eu tentei enquadrar você numa tela por muito tempo."
+        huey "Mas o amor é a única coisa que não cabe em nenhuma moldura, em nenhuma perspectiva linear."
         mc "E que cor o amor tem pra você?"
         huey "Todas elas. Especialmente agora."
         narrator "Ela soltou a lata de spray no chão. Nossas mãos manchadas de tinta se entrelaçaram e nós deixamos a nossa última marca juntos na Rua Aurora."
         
     scene black with fade
     centered "{i}Alguns anos depois...{/i}"
-    call end_of_chapter_validation("capitulo15")
+    call end_of_chapter_validation("capitulo15") from _call_end_of_chapter_validation_46

@@ -36,4 +36,4 @@ label loop_claw_samantha:
     scene bg fliperama with dissolve
     narrator "Ela me puxou pela gola da camisa. Foi desajeitado, rápido e perfeito. Um verdadeiro 'Achievement Unlocked'."
     
-    call end_of_chapter_validation("capitulo12")
+    call end_of_chapter_validation("capitulo12") from _call_end_of_chapter_validation_22

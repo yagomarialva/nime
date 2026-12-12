@@ -1,24 +1,23 @@
+default current_wallpaper = "#1c1c1c"
+default unlocked_wallpapers = [
+    {"name": "Padrão (Escuro)", "color": "#1c1c1c", "price": 0},
+    {"name": "Azul Neon", "color": "#0d1b2a", "price": 100},
+    {"name": "Rosa Pastel", "color": "#ffb3c6", "price": 150},
+    {"name": "Verde Matrix", "color": "#003300", "price": 200}
+]
+
+# Quests / Messages
+default available_quests = [
+    {"id": "q1", "sender": "Professor Alan", "title": "Me ajude com planilhas", "reward_money": 100, "cost_energy": 20, "completed": False},
+    {"id": "d1", "sender": "Nicole", "title": "Convite: Tomar Sorvete", "cost_money": 50, "reward_affinity": 10, "completed": False}
+]
+
 init python:
-    # Wallpapers
-    current_wallpaper = "#1c1c1c"
-    unlocked_wallpapers = [
-        {"name": "Padrão (Escuro)", "color": "#1c1c1c", "price": 0},
-        {"name": "Azul Neon", "color": "#0d1b2a", "price": 100},
-        {"name": "Rosa Pastel", "color": "#ffb3c6", "price": 150},
-        {"name": "Verde Matrix", "color": "#003300", "price": 200}
-    ]
-    
-    # Store items
+    # Store items (imutável)
     store_items = [
         {"name": "Urso de Pelúcia", "price": 50, "affinity": 5, "target": "Nicole"},
         {"name": "Livro de Romance", "price": 50, "affinity": 5, "target": "Katia"},
         {"name": "Ingresso de Show", "price": 100, "affinity": 10, "target": "Samantha"}
-    ]
-    
-    # Quests / Messages
-    available_quests = [
-        {"id": "q1", "sender": "Professor Alan", "title": "Me ajude com planilhas", "reward_money": 100, "cost_energy": 20, "completed": False},
-        {"id": "d1", "sender": "Nicole", "title": "Convite: Tomar Sorvete", "cost_money": 50, "reward_affinity": 10, "completed": False}
     ]
 
 screen hud_celular():
@@ -180,7 +179,7 @@ screen celular_memorias():
                                 xsize 320
                                 background Solid("#333333")
                                 padding (10, 10, 10, 10)
-                                text memory size 14 color "#ffffff"
+                                text (memory["description"] if isinstance(memory, dict) else str(memory)) size 14 color "#ffffff"
 
 screen celular_loja():
     zorder 201
@@ -216,9 +215,9 @@ screen celular_loja():
                                     action If(store.player_stats["money"] >= item["price"],
                                         true=[
                                             Function(update_player_stat, "money", -item["price"]),
-                                            If(item["target"] == "Nicole", true=SetVariable("points_nicole", points_nicole + item["affinity"])),
-                                            If(item["target"] == "Katia", true=SetVariable("points_katia", points_katia + item["affinity"])),
-                                            If(item["target"] == "Samantha", true=SetVariable("points_samantha", points_samantha + item["affinity"])),
+                                            If(item["target"] == "Nicole", true=Function(add_affinity_points, "nicole", item["affinity"])),
+                                            If(item["target"] == "Katia", true=Function(add_affinity_points, "katia", item["affinity"])),
+                                            If(item["target"] == "Samantha", true=Function(add_affinity_points, "samantha", item["affinity"])),
                                             Notify("Comprado! Afinidade com " + item["target"] + " subiu.")
                                         ],
                                         false=Notify("Dinheiro insuficiente!")
@@ -274,7 +273,7 @@ screen celular_mensagens():
                                             action If(store.player_stats["money"] >= q["cost_money"],
                                                 true=[
                                                     Function(update_player_stat, "money", -q["cost_money"]),
-                                                    SetVariable("points_nicole", points_nicole + q["reward_affinity"]),
+                                                    Function(add_affinity_points, "nicole", q["reward_affinity"]),
                                                     SetDict(q, "completed", True),
                                                     Notify("Encontro incrível! Afinidade subiu.")
                                                 ],

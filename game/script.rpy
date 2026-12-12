@@ -1,5 +1,5 @@
 # script.rpy - MELHORADO baseado em sucessos do gênero
-default persistent.unlocked_chapters = []  # Lista de capítulos desbloqueados
+default persistent.unlocked_chapters = ["intro"]  # Lista de capítulos desbloqueados
 
 # === SISTEMA DE AFINIDADE APRIMORADO ===
 # Pontos de afinidade (0-100 para maior precisão)
@@ -50,25 +50,31 @@ default character_growth_camille = 0
 default shared_memories = []  # Lista de memórias especiais criadas com personagens
 
 label start:
-    # Inicializar o idioma salvo
+    # Garantir inicialização segura da lista de capítulos desbloqueados
+    if persistent.unlocked_chapters is None:
+        $ persistent.unlocked_chapters = ["intro"]
+    elif "intro" not in persistent.unlocked_chapters:
+        $ persistent.unlocked_chapters.append("intro")
+
+    # Inicializar o idioma salvo (mantendo compatibilidade com language_config.rpy)
     python:
         if hasattr(persistent, 'language') and persistent.language:
             lang = persistent.language
             if lang == "pt":
-                renpy.change_language("portuguese")
+                renpy.change_language(None)
             else:
                 renpy.change_language("english")
         else:
             persistent.language = "en"
             renpy.change_language("english")
     
-    # Pergunta o nome do jogador antes de abrir a UI do Flowchart
+    # Pergunta o nome do jogador antes de iniciar a narrativa
     scene black
-    $ nome = renpy.input("Digite seu nome (ou deixe em branco para 'Jogador'):", length=20).strip()
+    $ nome = renpy.input(_("Digite seu nome (ou deixe em branco para 'Jogador'):"), length=20).strip()
     if nome == "":
-        $ nome = "Jogador"
+        $ nome = _("Jogador")
         
-    # Sua história começa aqui (pelo Flowchart)
-    jump flowchart_demo
+    # Inicia a narrativa pelo Prólogo (nó "intro" do Flowchart)
+    jump intro
 
 

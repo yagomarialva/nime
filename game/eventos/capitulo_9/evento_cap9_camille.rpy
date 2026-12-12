@@ -1,5 +1,6 @@
 label evento_cap9_camille:
     scene bg jardim_campus with dissolve
+    play music "music/jardins.mp3" fadein 1.0
     
     narrator "O jardim do campus cheirava a incenso de sândalo. Camille havia montado uma tenda roxa com cortinas de miçangas."
     
@@ -30,7 +31,7 @@ label evento_cap9_camille:
                 camille "Linha da vida forte. Linha do coração... confusa. Muitas conexões recentes. A casa nova abriu caminhos pra você."
                 mc "O que quer dizer 'confusa'?"
                 camille "Quer dizer que seu coração está sendo puxado para vários lados. Talvez... um desses lados seja mais místico do que você imagina."
-                narrator "Ela levantou o olhar, e seus olhos negros fixaram nos meus. Foi impossível desviar."
+                narrator "Ela levantou o olhar, e seus olhos claros fixaram nos meus. Foi impossível desviar."
                 mc "Isso soa como um flerte disfarçado de leitura mística."
                 camille "As cartas não flertam. Elas apenas revelam as verdades que a gente tenta esconder."
                 narrator "Eu passei o resto da tarde na barraca dela. O incenso nunca cheirou tão bem."

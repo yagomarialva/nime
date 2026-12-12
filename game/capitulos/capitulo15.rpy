@@ -12,6 +12,9 @@ label capitulo15:
     
     narrator "Muitas coisas mudaram. As promessas feitas na juventude foram testadas pela distância, pelo trabalho e pela realidade pragmática dos adultos."
     
+    if not hasattr(store, 'escolha_fogos'):
+        $ escolha_fogos = "grupo"
+
     if escolha_fogos == "larissa":
         jump capitulo15_larissa
     elif escolha_fogos == "camille":
@@ -24,5 +27,5 @@ label capitulo15:
         jump capitulo15_nicole
     elif escolha_fogos == "huey":
         jump capitulo15_huey
-    elif escolha_fogos == "harem" or escolha_fogos == "grupo":
+    else:
         jump capitulo15_harem

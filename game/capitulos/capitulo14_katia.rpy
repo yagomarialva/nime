@@ -9,7 +9,7 @@ label capitulo14_katia:
         narrator "Ela fechou sua maleta de advogada recém-comprada."
         katia "As chaves estão com o síndico. Nenhuma pendência."
         mc "Sempre organizada."
-        katia "O mundo não perdoa quem atrasa. Boa sorte na sua vida, player."
+        katia "O mundo não perdoa quem atrasa. Boa sorte na sua vida, [nome]."
         narrator "Nós trocamos um aperto de mãos formal. A política estudantil ficou no passado, e nossa amizade esfriou para algo puramente acadêmico."
         
     elif status_katia == "romance":
@@ -28,4 +28,4 @@ label capitulo14_katia:
         
     scene black with fade
     centered "{i}Alguns anos depois...{/i}"
-    call end_of_chapter_validation("capitulo15")
+    call end_of_chapter_validation("capitulo15") from _call_end_of_chapter_validation_47

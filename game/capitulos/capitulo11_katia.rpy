@@ -33,4 +33,4 @@ label loop_popcorn_katia:
     scene bg cinema with dissolve
     narrator "No escuro do cinema, o beijo teve o gosto salgado de pipoca e a doçura de um romance de Hollywood. Foi o nosso próprio roteiro perfeito."
     
-    call end_of_chapter_validation("capitulo12")
+    call end_of_chapter_validation("capitulo12") from _call_end_of_chapter_validation_19

@@ -11,10 +11,10 @@ label capitulo14_larissa:
         mc "Você vai se mudar pra perto do centro de treinamento?"
         larissa "Sim. Mais prático. Focar na reabilitação."
         narrator "Nós nos abraçamos rapidamente. Uma amizade sólida, mas sem a paixão que um dia tentou nascer."
-        larissa "Se cuida, player. A gente se vê por aí."
+        larissa "Se cuida, [nome]. A gente se vê por aí."
         
     elif status_larissa == "romance":
-        narrator "Larissa estava sentada no sofá velho, o mesmo onde ela dormiu machucada no primeiro dia em que nos conhecemos."
+        narrator "Larissa estava sentada no sofá velho, o mesmo onde ela dormiu machucada nos dias difíceis depois da lesão."
         show larissa happy
         narrator "Ela segurava a medalha de ouro da faculdade na mão."
         larissa "Lembra quando a gente quase se matou por um pedaço de pizza nessa mesma sala?"
@@ -30,4 +30,4 @@ label capitulo14_larissa:
         
     scene black with fade
     centered "{i}Alguns anos depois...{/i}"
-    call end_of_chapter_validation("capitulo15")
+    call end_of_chapter_validation("capitulo15") from _call_end_of_chapter_validation_48
