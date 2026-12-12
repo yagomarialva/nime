@@ -358,3 +358,23 @@ translate english strings:
     old "Hacker"
     new "Hacker"
 
+# TODO: Translation updated at 2026-12-12 15:41
+
+translate english strings:
+
+    # game/screens.rpy:275
+    old "Código inválido."
+    new "Invalid code."
+
+    # game/screens.rpy:314
+    old "Digite o código:"
+    new "Enter the code:"
+
+    # game/screens.rpy:325
+    old "Ativar"
+    new "Activate"
+
+    # game/screens.rpy:326
+    old "Cancelar"
+    new "Cancel"
+

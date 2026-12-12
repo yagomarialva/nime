@@ -36,6 +36,11 @@ define config.language = "english"
 ## triple-quotes, and leave a blank line between paragraphs.
 
 define gui.about = _p("""
+{b}NIME: Crossed Hearts{/b}
+
+{b}Background Credits:{/b}
+Uncle Mugen (itch.io)
+NoranekoGames (itch.io)
 """)
 
 

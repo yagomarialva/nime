@@ -18,3 +18,11 @@ translate english creditos_finais_d0627f89:
     # centered "A sua vida na universidade terminou. Que comece a verdadeira."
     centered "Your life at university has ended. May your real life begin."
 
+# TODO: Translation updated at 2026-12-12 15:41
+
+# game/capitulos/creditos.rpy:12
+translate english creditos_finais_111e4268:
+
+    # centered "{size=38}{b}CRÉDITOS{/b}{/size}\n\n{b}Cenários (Backgrounds){/b}\nUncle Mugen (itch.io)\nNoranekoGames (itch.io)"
+    centered "{size=38}{b}CREDITS{/b}{/size}\n\n{b}Backgrounds{/b}\nUncle Mugen (itch.io)\nNoranekoGames (itch.io)"
+
