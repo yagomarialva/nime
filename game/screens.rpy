@@ -420,6 +420,7 @@ style navigation_button_text:
 screen main_menu():
 
     tag menu
+    on "show" action Function(pause_all_theme_channels)
     
     # Inicializar o idioma quando o menu principal é mostrado
     python:

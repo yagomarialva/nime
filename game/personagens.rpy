@@ -79,10 +79,18 @@ init -1 python:
         else:
             return [pos_6_1, pos_6_2, pos_6_3, pos_6_4, pos_6_5, pos_6_6]
 
+    def make_ambient_callback():
+        def _ambient_callback(event, interact=True, **kwargs):
+            if event != "begin" or not interact:
+                return
+            play_speaker_or_ambient_music(None)
+        return _ambient_callback
+
     def make_stage_callback(tag):
         def _stage_callback(event, interact=True, **kwargs):
             if event != "begin" or not interact:
                 return
+            play_speaker_or_ambient_music(tag)
             try:
                 showing_now = renpy.get_showing_tags("master")
                 showing_chars = [t for t in showing_now if t in STAGE_CHARACTER_TAGS]
@@ -140,7 +148,7 @@ init -1 python:
         return _stage_callback
 
 # Definição dos personagens
-define narrator = Character(None)  # Narrador sem nome
+define narrator = Character(None, callback=make_ambient_callback())  # Narrador sem nome
 define nicole = Character("Nicole", color="#FF69B4", callback=make_stage_callback("nicole"))  # Cor opcional para o nome
 define katia = Character("Katia", color="#8A2BE2", callback=make_stage_callback("katia"))
 define larissa = Character("Larissa", color="#FFD700", callback=make_stage_callback("larissa"))
@@ -149,13 +157,13 @@ define samantha = Character("Samantha", color="#FF4500", callback=make_stage_cal
 define camille = Character("Camille", color="#32CD32", callback=make_stage_callback("camille"))
 define professor_wendell = Character("Professor Wendell", color="#6202bbff", callback=make_stage_callback("professor_wendell"))
 define wendell = professor_wendell
-define reitor = Character("Reitor", color="#A52A2A")
-define ex_camille = Character("Ex de Camille", color="#6A5ACD")
-define ex_samantha = Character("Ex de Samantha", color="#FFD700")
-define ex_nicole = Character("Ex de Nicole", color="#00CED1")
-define ex_katia = Character("Ex de Katia", color="#FF4500")
-define ex_huey = Character("Ex de Hu Wei", color="#32CD32")
-define ex_larissa = Character("Ex de Larissa", color="#FF5733")
+define reitor = Character("Reitor", color="#A52A2A", callback=make_ambient_callback())
+define ex_camille = Character("Ex de Camille", color="#6A5ACD", callback=make_ambient_callback())
+define ex_samantha = Character("Ex de Samantha", color="#FFD700", callback=make_ambient_callback())
+define ex_nicole = Character("Ex de Nicole", color="#00CED1", callback=make_ambient_callback())
+define ex_katia = Character("Ex de Katia", color="#FF4500", callback=make_ambient_callback())
+define ex_huey = Character("Ex de Hu Wei", color="#32CD32", callback=make_ambient_callback())
+define ex_larissa = Character("Ex de Larissa", color="#FF5733", callback=make_ambient_callback())
 # Imagem de sombra genérica para emoções ausentes
 image shadow = "images/characters/shadow.png"
 
@@ -230,4 +238,4 @@ image p neutral = "images/characters/shadow.png"
 
 # Adicione esta linha no seu personagens.rpy
 default nome = "Protagonista"
-define mc = Character("[nome]", color="#ffffff")
+define mc = Character("[nome]", color="#ffffff", callback=make_ambient_callback())

@@ -515,7 +515,7 @@ label e2e_helper_cap1_end:
 testcase e2e_full_suite:
     # 0. Sempre começa do zero (como se fosse a primeira vez jogando)
     pause 0.4
-    assert main_menu
+    assert eval main_menu
     run Function(_e2e_reset_clean_first_play)
 
     # 1. Menu principal: valida cenários, minigames e traduções (EN <-> PT)
@@ -535,8 +535,8 @@ testcase e2e_full_suite:
 
     # 4. Prepara estado em inglês e valida screens críticas
     run Function(_e2e_setup_english_and_stats)
-    assert renpy.has_screen("mapa_modal")
-    assert renpy.has_screen("chapter_results")
-    assert renpy.has_screen("minigame_orbits")
+    assert eval renpy.has_screen("mapa_modal")
+    assert eval renpy.has_screen("chapter_results")
+    assert eval renpy.has_screen("minigame_orbits")
     run Function(lambda: print("[E2E] ALL_TESTS_PASSED", flush=True))
     run Function(lambda: renpy.quit(status=0))
