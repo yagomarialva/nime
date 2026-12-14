@@ -8,6 +8,7 @@ default current_wallpaper_id = "dark"
 default unlocked_wallpaper_ids = ["dark"]
 default phone_app = "home"
 default phone_show_completed_quests = False
+default phone_gifts_bought_chapter = {}
 
 # Lista legada mantida para compatibilidade com saves existentes
 default unlocked_wallpapers = [
@@ -66,6 +67,55 @@ init python:
         {"id": "solaria", "name": "Dourado Solária", "color": "#2b2112", "card": "#3d2f1a", "text": "#fff8e7", "subtext": "#d6c096", "accent": "#f59e0b", "price": 220},
     ]
 
+    # Capítulo de estreia de cada personagem (evita presentes/encontros antes da personagem aparecer)
+    PHONE_CHARACTER_DEBUT_CHAPTER = {
+        "nicole": 1,
+        "katia": 1,
+        "samantha": 1,
+        "larissa": 1,
+        "huey": 1,
+        "camille": 3,
+    }
+
+    def phone_current_chapter_num():
+        unlocked = getattr(store.persistent, "unlocked_chapters", None) or ["intro"]
+        best = 1
+        for key in unlocked:
+            s = str(key)
+            if s.startswith("capitulo"):
+                digits = ""
+                for ch in s[8:]:
+                    if ch.isdigit():
+                        digits += ch
+                    else:
+                        break
+                if digits:
+                    best = max(best, int(digits))
+        return best
+
+    def phone_character_available(char_key):
+        pts = getattr(store, "points_" + char_key, 0)
+        if pts > 0:
+            return True
+        debut = PHONE_CHARACTER_DEBUT_CHAPTER.get(char_key, 1)
+        return phone_current_chapter_num() >= debut
+
+    def phone_gift_bought_this_chapter(char_key):
+        bought = getattr(store, "phone_gifts_bought_chapter", {}) or {}
+        key = "{}:{}".format(phone_current_chapter_num(), char_key)
+        return bool(bought.get(key, False))
+
+    def phone_empathy_level():
+        return int(getattr(store, "player_empathy_level", 0))
+
+    def phone_effective_price(base_price):
+        if phone_empathy_level() >= 20:
+            return max(1, int(round(base_price * 0.85)))
+        return int(base_price)
+
+    def phone_empathy_affinity_bonus():
+        return 2 if phone_empathy_level() >= 10 else 0
+
     def phone_ensure_defaults():
         """Garante compatibilidade com saves antigos ao carregar."""
         if not hasattr(store, "unlocked_wallpaper_ids") or not isinstance(store.unlocked_wallpaper_ids, list):
@@ -83,6 +133,9 @@ init python:
 
         if not hasattr(store, "phone_show_completed_quests"):
             store.phone_show_completed_quests = False
+
+        if not hasattr(store, "phone_gifts_bought_chapter") or not isinstance(store.phone_gifts_bought_chapter, dict):
+            store.phone_gifts_bought_chapter = {}
 
         # Garante que quests antigas tenham o campo `target` quando forem encontros
         if hasattr(store, "available_quests") and isinstance(store.available_quests, list):
@@ -123,7 +176,14 @@ init python:
 
     def phone_unread_messages_count():
         quests = getattr(store, "available_quests", []) or []
-        return sum(1 for q in quests if not q.get("completed", False))
+        count = 0
+        for q in quests:
+            if q.get("completed", False):
+                continue
+            if "reward_affinity" in q and not phone_character_available(q.get("target", "nicole")):
+                continue
+            count += 1
+        return count
 
     def phone_money():
         return int(getattr(store, "player_stats", {}).get("money", 0))
@@ -132,13 +192,23 @@ init python:
         return int(getattr(store, "player_stats", {}).get("energy", 0))
 
     def phone_buy_item(item):
-        price = item["price"]
+        char_key = item["char_key"]
+        if not phone_character_available(char_key):
+            renpy.notify(__("Você ainda não conheceu essa personagem!"))
+            return False
+        if phone_gift_bought_this_chapter(char_key):
+            renpy.notify(__("Você já comprou um presente para ela neste capítulo."))
+            return False
+        price = phone_effective_price(item["price"])
         if phone_money() < price:
             renpy.notify(__("Dinheiro insuficiente!"))
             return False
+        bonus = phone_empathy_affinity_bonus()
+        total_affinity = item["affinity"] + bonus
         update_player_stat("money", -price)
-        add_affinity_points(item["char_key"], item["affinity"], __("Presente pelo celular"))
-        renpy.notify(__("Comprado! +") + str(item["affinity"]) + " " + __("afinidade com ") + item["target"])
+        add_affinity_points(char_key, total_affinity, __("Presente pelo celular"))
+        store.phone_gifts_bought_chapter["{}:{}".format(phone_current_chapter_num(), char_key)] = True
+        renpy.notify(__("Comprado! +") + str(total_affinity) + " " + __("afinidade com ") + item["target"])
         renpy.restart_interaction()
         return True
 
@@ -157,13 +227,18 @@ init python:
             renpy.restart_interaction()
             return True
         elif "reward_affinity" in q:
+            target = q.get("target", "nicole")
+            if not phone_character_available(target):
+                renpy.notify(__("Você ainda não conheceu essa personagem!"))
+                return False
             cost_money = q["cost_money"]
             if phone_money() < cost_money:
                 renpy.notify(__("Dinheiro insuficiente!"))
                 return False
-            target = q.get("target", "nicole")
+            bonus = phone_empathy_affinity_bonus()
+            total_affinity = q["reward_affinity"] + bonus
             update_player_stat("money", -cost_money)
-            add_affinity_points(target, q["reward_affinity"], __("Encontro pelo celular"))
+            add_affinity_points(target, total_affinity, __("Encontro pelo celular"))
             q["completed"] = True
             renpy.notify(__("Encontro incrível! Afinidade aumentou."))
             renpy.restart_interaction()
@@ -553,20 +628,29 @@ screen phone_app_notes(wp):
 # ==============================================================================
 screen phone_app_shop(wp):
     $ _money = phone_money()
+    $ _empathy = phone_empathy_level()
+    $ _bonus = phone_empathy_affinity_bonus()
 
     vbox:
         xfill True
         yfill True
-        spacing 10
+        spacing 8
 
         hbox:
             xfill True
             text _("🛒 NimeStore") size 20 color wp["text"] bold True
             text ("$" + str(_money)) size 15 color "#4ade80" bold True xalign 1.0 yalign 0.5
 
+        if _empathy >= 20:
+            text _("Bônus Empatia: 15% de desconto +2 afinidade!") size 11 color "#f472b6" bold True
+        elif _empathy >= 10:
+            text _("Bônus Empatia: +2 afinidade nos presentes!") size 11 color "#f472b6" bold True
+        else:
+            text _("1 presente por personagem por capítulo.") size 11 color wp["subtext"]
+
         viewport:
             xfill True
-            ysize 520
+            ysize 500
             mousewheel True
             scrollbars "vertical"
 
@@ -575,7 +659,11 @@ screen phone_app_shop(wp):
                 spacing 10
 
                 for item in store_items:
-                    $ _can_buy = _money >= item["price"]
+                    $ _avail = phone_character_available(item["char_key"])
+                    $ _already = phone_gift_bought_this_chapter(item["char_key"])
+                    $ _price = phone_effective_price(item["price"])
+                    $ _total_aff = item["affinity"] + _bonus
+                    $ _can_buy = _avail and (not _already) and (_money >= _price)
                     frame:
                         xfill True
                         background Solid(wp["card"])
@@ -586,17 +674,22 @@ screen phone_app_shop(wp):
                             hbox:
                                 xfill True
                                 text item["name"] size 15 color wp["text"] bold True
-                                text ("$" + str(item["price"])) size 14 color ("#4ade80" if _can_buy else "#f87171") bold True xalign 1.0
+                                text ("$" + str(_price)) size 14 color ("#4ade80" if _can_buy else "#f87171") bold True xalign 1.0
 
-                            text (_("Presente para: ") + item["target"] + " (+" + str(item["affinity"]) + " " + _("Afinidade") + ")") size 12 color item["color"]
+                            text (_("Presente para: ") + item["target"] + " (+" + str(_total_aff) + " " + _("Afinidade") + ")") size 12 color item["color"]
 
-                            textbutton (_("Comprar") if _can_buy else _("Saldo insuficiente")):
-                                background Solid(wp["accent"] if _can_buy else "#00000044")
-                                hover_background Solid("#22c55e" if _can_buy else "#00000044")
-                                padding (12, 6)
-                                text_size 13
-                                text_color ("#ffffff" if _can_buy else wp["subtext"])
-                                action [Function(phone_buy_item, item), SensitiveIf(_can_buy)]
+                            if not _avail:
+                                text _("Disponível após conhecer a personagem.") size 11 color wp["subtext"] italic True
+                            elif _already:
+                                text _("Já comprado neste capítulo.") size 11 color "#4ade80" bold True
+                            else:
+                                textbutton (_("Comprar") if _can_buy else _("Saldo insuficiente")):
+                                    background Solid(wp["accent"] if _can_buy else "#00000044")
+                                    hover_background Solid("#22c55e" if _can_buy else "#00000044")
+                                    padding (12, 6)
+                                    text_size 13
+                                    text_color ("#ffffff" if _can_buy else wp["subtext"])
+                                    action [Function(phone_buy_item, item), SensitiveIf(_can_buy)]
 
 # ==============================================================================
 # App: Mensagens & Quests
@@ -605,7 +698,12 @@ screen phone_app_messages(wp):
     $ _quests = getattr(store, "available_quests", []) or []
     $ _money = phone_money()
     $ _energy = phone_energy()
-    $ _pending = [q for q in _quests if not q.get("completed", False)]
+    $ _pending = [
+        q for q in _quests
+        if (not q.get("completed", False)) and (
+            ("reward_affinity" not in q) or phone_character_available(q.get("target", "nicole"))
+        )
+    ]
     $ _done = [q for q in _quests if q.get("completed", False)]
 
     vbox:
@@ -698,9 +796,11 @@ screen phone_app_wallpapers(wp):
             text _("🖼️ Fundos") size 20 color wp["text"] bold True
             text ("$" + str(_money)) size 15 color "#4ade80" bold True xalign 1.0 yalign 0.5
 
+        text _("Apenas cosmético — não afeta a história.") size 11 color wp["subtext"] italic True
+
         viewport:
             xfill True
-            ysize 520
+            ysize 500
             mousewheel True
             scrollbars "vertical"
 

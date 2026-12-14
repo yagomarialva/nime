@@ -181,3 +181,39 @@ translate english strings:
     # game/celular.rpy:783
     old "Saldo disponível"
     new "Available balance"
+# TODO: Translation updated at 2026-12-14 11:27
+
+translate english strings:
+
+    # game/celular.rpy:197
+    old "Você ainda não conheceu essa personagem!"
+    new "You haven't met this character yet!"
+
+    # game/celular.rpy:200
+    old "Você já comprou um presente para ela neste capítulo."
+    new "You already bought a gift for her this chapter."
+
+    # game/celular.rpy:645
+    old "Bônus Empatia: 15% de desconto +2 afinidade!"
+    new "Empathy Bonus: 15% discount +2 affinity!"
+
+    # game/celular.rpy:647
+    old "Bônus Empatia: +2 afinidade nos presentes!"
+    new "Empathy Bonus: +2 affinity on gifts!"
+
+    # game/celular.rpy:649
+    old "1 presente por personagem por capítulo."
+    new "1 gift per character per chapter."
+
+    # game/celular.rpy:682
+    old "Disponível após conhecer a personagem."
+    new "Available after meeting this character."
+
+    # game/celular.rpy:684
+    old "Já comprado neste capítulo."
+    new "Already purchased this chapter."
+
+    # game/celular.rpy:799
+    old "Apenas cosmético — não afeta a história."
+    new "Cosmetic only — does not affect the story."
+
